@@ -271,6 +271,7 @@ try{ if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) w
   .score-hero .sub{color:var(--muted);font-size:calc(13.5px*var(--fs));margin-top:4px}
   .tsrow{display:flex;align-items:center;gap:12px;margin-bottom:10px;font-size:calc(13.5px*var(--fs))}
   .tsrow .n{width:170px;color:var(--muted);flex-shrink:0}
+  .tsrow.wide .n{width:min(300px,52%)}
   .tsrow .bar{flex:1;height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;min-width:40px}
   .tsrow .bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
   .tsrow .pct{width:52px;text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
@@ -313,6 +314,16 @@ try{ if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) w
   .brief .bt{font-size:calc(11px*var(--fs));letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:8px}
   .brief .bb{font-size:calc(14.5px*var(--fs));line-height:1.65}
 
+  /* 시험 안내: 연습용 상황 카드 */
+  .scgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin:14px 0 22px}
+  .scb{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+  .scb .scn{font-size:calc(11.5px*var(--fs));letter-spacing:.06em;color:var(--accent);font-weight:800}
+  .scb h5{font-size:calc(15.5px*var(--fs));font-weight:750;margin:6px 0 2px;color:var(--text)}
+  .scb .sce{font-size:calc(12.5px*var(--fs));color:var(--muted);margin-bottom:10px}
+  .scb .scd{font-size:calc(13.5px*var(--fs));line-height:1.65;margin:0 0 4px;color:var(--text)}
+  .scb .sclab{font-size:calc(11.5px*var(--fs));letter-spacing:.04em;color:var(--muted);font-weight:800;margin:12px 0 6px}
+  .scb ul{margin:0;padding-left:18px}
+  .scb li{font-size:calc(13px*var(--fs));margin-bottom:4px;line-height:1.55}
   /* 모의고사 좌우 화면: 왼쪽 상황, 오른쪽 문항 */
   .lt-wrap.wide,.bb-wrap.wide,.stage.exwide{max-width:1240px}
   .exgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:start}
@@ -498,6 +509,7 @@ try{ if("serviceWorker" in navigator && /github\.io$/.test(location.hostname)) w
 </footer>
 
 <script>window.CCAO = {}; window.CCAO_EXTRA = []; window.CCAO_GLOSS = [];</script>
+<script src="content/scen.js"></script>
 <script src="content/p0.js"></script>
 <script src="content/pb.js"></script>
 <script src="content/p1.js"></script>
@@ -1044,7 +1056,25 @@ function aoMap(z){
     <div class="arow"><div class="ab ${on("gov")}" style="flex:1 1 100%"><b>전 단계 공통: 데이터 민감도 · 조직 정책 · 사람 검토와 승인</b><small>D6</small></div></div>
   </div>`;
 }
-function renderTokens(html){ return String(html).replace(/__MAP:(\w*)__/g, (m,z)=>aoMap(z)).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, (m,l,t)=>`<a href="#" class="xref${l.length<=16?" nw":""}" data-to="${t}">${l}</a>`)
+/* 연습용 상황 카드: 콘텐츠의 __SCEN:__ 토큰을 상황 카드로 바꿈. 자료는 content/scen.js의 CCAO_SCEN과 연습 문제 풀 문항의 sc 값 */
+function scenCards(){
+  const S = window.CCAO_SCEN || {}; const seen = new Set();
+  const qs = allPoolQuestions().filter(q=>{ const id = qid(q); if(seen.has(id)) return false; seen.add(id); return !!S[q.sc]; });
+  const keys = Object.keys(S).filter(k=>qs.some(q=>q.sc===k));
+  if(!keys.length) return "";
+  return `<div class="scgrid">${keys.map(k=>{
+    const sc = S[k]; const mine = qs.filter(q=>q.sc===k); const dom = {};
+    mine.forEach(q=>{ const d = domOf(q); dom[d] = (dom[d]||0)+1; });
+    const first = (String(sc.briefKo||"").match(/<p>([\s\S]*?)<\/p>/)||[])[1] || "";
+    return `<div class="scb"><div class="scn">연습 문제 풀 ${mine.length}문항</div>
+      <h5>${sc.ko}</h5><div class="sce">${sc.en}</div>
+      <p class="scd">${first}</p>
+      ${(sc.asks||[]).length? `<div class="sclab">묻는 내용</div><ul>${sc.asks.map(a=>`<li>${a}</li>`).join("")}</ul>`:""}
+      <div class="sclab">풀의 단원별 문항 수</div>
+      <ul><li>${DOM_ORDER.filter(d=>dom[d]).map(d=>`${d} ${dom[d]}문항`).join(", ")}</li></ul></div>`;
+  }).join("")}</div>`;
+}
+function renderTokens(html){ return String(html).replace(/__MAP:(\w*)__/g, (m,z)=>aoMap(z)).replace(/__SCEN:\w*__/g, ()=>scenCards()).replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, (m,l,t)=>`<a href="#" class="xref${l.length<=16?" nw":""}" data-to="${t}">${l}</a>`)
     .replace(/(<div class="sample[^"]*">)(<span class="sl">[\s\S]*?<\/span>)?([\s\S]*?)(<\/div>)/g, (m,a,sl,body,e)=> a+(sl||"")+body.split("\n").map(l=> l.trim()? `<span class="ln">${l}</span>` : `<span class="ln gap"></span>`).join("")+e); }
 /* 대상: part:p3 = 파트 화면, p1c4 = 레슨, p0l1#1 = 레슨의 두 번째 화면, exam = 모의고사, appendix = 부록 */
 function goRef(t){
@@ -1361,6 +1391,7 @@ function openExam(){
             <li>단원별 문항 수: ${DOM_ORDER.map(d=>d+" "+EXAM_COUNTS[d]).join(" · ")}. 공식 비중에 70문항을 나눈 수</li>
             <li>실제 시험의 비채점 10문항이 어느 단원인지는 공식 자료에 안내 없음</li>
             <li>전체 문항 풀 ${poolSize}개에서 응시마다 새로 추첨됨. 영역 순서는 섞여서 출제됨</li>
+            <li>추첨된 70문항은 연습용 상황 4개로 묶여 나옴. 화면 왼쪽에 상황 설명, 오른쪽에 그 상황의 문항이 한 개씩 나옴. 상황마다 문항 수가 다르고 응시마다 달라짐. 상황은 이 사이트가 만든 것이고 공식 가이드에는 상황 목록이 없음</li>
             <li>한 화면에 한 문항. 답을 골라야 다음 문항으로 넘어감. 이전 버튼으로 돌아가 답을 고칠 수 있음. 중간 채점 없음. 한국어 번역 잠김</li>
             <li>복수응답 문항에는 고를 개수가 표시됨</li>
             <li>종료 후: 추정 점수(합격선 720) + 영역별 정답률 + 전 문항 해설</li>
@@ -1503,6 +1534,8 @@ function finishExam(){
     dom[d].t++; obj[o].t++;
     if(ansRight(item.q, EX.answers[i])){ right++; dom[d].r++; obj[o].r++; }
   });
+  const scn = []; const scnBy = {};
+  EX.flat.forEach((item,i)=>{ if(!item.sc) return; if(!scnBy[item.sc]){ scnBy[item.sc] = {k:item.sc, blk:item.blk, r:0, t:0}; scn.push(scnBy[item.sc]); } scnBy[item.sc].t++; if(ansRight(item.q, EX.answers[i])) scnBy[item.sc].r++; });
   const total = EX.flat.length;
   const scaled = Math.min(1000, Math.round(right/total*960));
   const pass = scaled >= 720;
@@ -1527,10 +1560,14 @@ function finishExam(){
       const v = dom[d]; const pct = Math.round(v.r/v.t*100);
       return `<div class="tsrow"><span class="n">${d} ${DOMS[d].ko}${pct<75? ` <span style="color:var(--no);font-size:calc(11px*var(--fs));font-weight:700">보강 필요</span>`:""}</span><div class="bar"><i style="width:${pct}%;background:${pct<75? "var(--no)":"var(--ok)"}"></i></div><span class="pct">${v.r}/${v.t}</span></div>`;}).join("")}
     <p class="howto">막대: 단원별 정답 비율. 75% 미만은 빨간색</p>
+    ${scn.length? `<h2 style="font-size:calc(17px*var(--fs));margin:24px 0 12px">Performance by scenario</h2>
+    ${scn.map(v=>{ const sc = scenOf(v.k); const pct = Math.round(v.r/v.t*100);
+      return `<div class="tsrow wide"><span class="n">시나리오 ${v.blk} · ${sc.ko||sc.en}</span><div class="bar"><i style="width:${pct}%;background:${pct<75? "var(--no)":"var(--ok)"}"></i></div><span class="pct">${v.r}/${v.t}</span></div>`;}).join("")}
+    <p class="howto">막대: 상황별 정답 비율. 상황은 이 사이트가 만든 연습용임</p>`:""}
     ${weakObj.length? `<h2 style="font-size:calc(17px*var(--fs));margin:24px 0 12px">정답률 50% 미만 평가 항목</h2>
       <div class="prose"><ul>${weakObj.map(([o,v])=>`<li>${o} ${OBJ[o]? OBJ[o][1]:""} · ${v.r}/${v.t}</li>`).join("")}</ul></div>`:""}
     <h2 style="font-size:calc(17px*var(--fs));margin:28px 0 12px">전 문항 해설 (오답은 펼쳐진 상태)</h2>
-    ${EX.flat.map((item,i)=>reviewHTML(item.q, EX.answers[i], i, ` <span class="muted" style="font-weight:600">· ${item.d} · 목표 ${item.q.ts}</span>`)).join("")}
+    ${EX.flat.map((item,i)=>reviewHTML(item.q, EX.answers[i], i, ` <span class="muted" style="font-weight:600">· ${item.d} · 목표 ${item.q.ts}${item.sc? ` · 시나리오 ${item.blk}`:""}</span>`)).join("")}
     ${EX.fresh? `<div class="callout" style="margin-top:18px">이번 회차는 직전 회차와 겹치지 않게 구성됨. 새 문항 ${EX.freshCount}개.</div>`:""}
     <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap">
       <button class="btn btn-primary" onclick="openExam()">새 모의고사</button>

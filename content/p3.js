@@ -133,7 +133,7 @@ window.CCAO.p3 = { id:"p3", lessons:[
         </ul>
       </div>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: A rule that keeps getting broken", ts:"3.1",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: A rule that keeps getting broken", ts:"3.1", sc:"dvs3",
      q:`A team's CLAUDE.md says "Never edit files under migrations/." Despite this, Claude Code occasionally edits migration files during large refactors, and a broken migration reached staging. The team needs this rule to hold every time. What should they do?`,
      ko:`팀의 CLAUDE.md에 "migrations/ 아래 파일은 절대 수정하지 말 것"이라고 적혀 있음. 그런데도 큰 리팩터링 중에 Claude Code가 가끔 마이그레이션 파일을 수정했고, 깨진 마이그레이션이 스테이징까지 올라감. 팀은 이 규칙이 매번 지켜져야 함. 어떻게 해야 하는가?`,
      opts:[
@@ -149,7 +149,7 @@ window.CCAO.p3 = { id:"p3", lessons:[
      principle:"원칙 ① 결정적 통제",
      hint:`지시와 강제 장치의 차이를 생각할 것.`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Claude Code in CI", ts:"3.1",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Claude Code in CI", ts:"3.1", sc:"dvs3",
      q:`A platform team wants Claude Code to run in CI on every pull request: read the diff, run npm test, and post a JSON summary that a later step parses. Runners check out untrusted contributor branches. Which invocation BEST fits?`,
      ko:`플랫폼팀이 모든 풀 리퀘스트마다 CI에서 Claude Code를 돌리려 함. 변경 내용을 읽고, npm test를 실행하고, 다음 단계가 파싱할 JSON 요약을 남김. 실행 환경은 신뢰할 수 없는 외부 기여자의 브랜치를 내려받음. 가장 맞는 실행 방식은 무엇인가?`,
      opts:[
@@ -257,7 +257,7 @@ allowed-tools: Bash(npm run build) Read     <span class="an">← 이 차례에 �
         </ul>
       </div>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: A deploy checklist", ts:"3.2",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: A deploy checklist", ts:"3.2", sc:"dvs3",
      q:`A team pastes the same 40-line production deploy checklist into Claude Code every time they ship. They want one command to run it, and they never want Claude to start a deploy on its own because the code "looks ready." Which mechanism BEST fits?`,
      ko:`팀이 배포할 때마다 같은 40줄짜리 운영 배포 점검표를 Claude Code에 붙여 넣음. 명령 하나로 실행하고 싶고, 코드가 "준비된 것 같다"는 이유로 Claude가 스스로 배포를 시작하는 일은 절대 없어야 함. 가장 맞는 방식은 무엇인가?`,
      opts:[
@@ -273,7 +273,7 @@ allowed-tools: Bash(npm run build) Read     <span class="an">← 이 차례에 �
      principle:"원칙 ④ 모델이 읽는 곳에 지침",
      hint:`반복 절차를 담는 곳과, 누가 실행할 수 있는지를 정하는 설정을 함께 생각할 것.`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: The same setup in twelve repos", ts:"3.2",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: The same setup in twelve repos", ts:"3.2", sc:"dvs3",
      q:`A platform team built a security-review subagent, two review skills, and a hook that runs a secret scanner after edits. Twelve product repositories now need the same setup, and the team wants to ship updates with version numbers. What is the BEST way to distribute it?`,
      ko:`플랫폼팀이 보안 검토 하위 에이전트, 검토 스킬 두 개, 수정 뒤 비밀값 스캐너를 돌리는 훅을 만들었음. 이제 제품 저장소 12개가 같은 구성을 필요로 하고, 팀은 버전 번호를 붙여 업데이트를 배포하고 싶음. 가장 좋은 배포 방법은 무엇인가?`,
      opts:[
@@ -299,7 +299,7 @@ allowed-tools: Bash(npm run build) Read     <span class="an">← 이 차례에 �
   /* ================= D3 미니테스트 ================= */
   { id:"d3test", type:"test", title:"D3 미니테스트 · 6문항", questions:[
 
-    { ts:"3.1", lvl:"기초",
+    { ts:"3.1", sc:"dvs3", lvl:"기초",
       q:`A developer wants personal Claude Code instructions for one repository, such as a local sandbox URL and preferred test data, without affecting teammates. Where should they go?`,
       ko:`개발자가 한 저장소에서만 쓸 개인 지시를 두고 싶음. 로컬 샌드박스 주소와 선호하는 테스트 데이터 같은 것이며, 팀원에게 영향을 주면 안 됨. 어디에 두어야 하는가?`,
       opts:[
@@ -314,7 +314,7 @@ allowed-tools: Bash(npm run build) Read     <span class="an">← 이 차례에 �
                 `<b>D:</b> 조직 전체에 적용됨.`]},
       principle:"원칙 ④ 모델이 읽는 곳에 지침" },
 
-    { ts:"3.1", lvl:"실전",
+    { ts:"3.1", sc:"dvs3", lvl:"실전",
       q:`A developer finished a long debugging session and now wants Claude Code to start an unrelated feature in the same terminal. The old conversation is large and full of logs that have nothing to do with the new task. What should they do?`,
       ko:`개발자가 긴 디버깅 세션을 끝내고 같은 터미널에서 관련 없는 새 기능 작업을 시작하려 함. 이전 대화는 크고 새 작업과 무관한 로그로 가득함. 어떻게 해야 하는가?`,
       opts:[
@@ -329,7 +329,7 @@ allowed-tools: Bash(npm run build) Read     <span class="an">← 이 차례에 �
                 `<b>D:</b> /rewind는 같은 작업 안에서 이전 시점으로 돌아갈 때 씀.`]},
       principle:"원칙 ④ 모델이 읽는 곳에 지침" },
 
-    { ts:"3.1", lvl:"실전",
+    { ts:"3.1", sc:"dvs3", lvl:"실전",
       q:`An organization sets permissions.deny for "Bash(curl *)" in managed settings. A developer adds "Bash(curl *)" to permissions.allow in their .claude/settings.local.json and starts Claude Code in bypassPermissions mode inside a container. What happens when Claude tries to run curl?`,
       ko:`조직이 관리 설정의 permissions.deny에 "Bash(curl *)"를 넣었음. 개발자가 .claude/settings.local.json의 permissions.allow에 "Bash(curl *)"를 추가하고 컨테이너 안에서 bypassPermissions 모드로 Claude Code를 시작함. Claude가 curl을 실행하려 하면 어떻게 되는가?`,
       opts:[
@@ -344,7 +344,7 @@ allowed-tools: Bash(npm run build) Read     <span class="an">← 이 차례에 �
                 `<b>D:</b> 거부 규칙이 그대로 차단함.`]},
       principle:"원칙 ⑥ 최소 권한과 신뢰 경계" },
 
-    { ts:"3.2", lvl:"기초",
+    { ts:"3.2", sc:"dvs3", lvl:"기초",
       q:`A monorepo has strict API conventions that apply only to files under services/api/. The team wants Claude to follow them when it works on those files, without adding them to every session's context. What should they use?`,
       ko:`모노레포에 services/api/ 아래 파일에만 적용되는 엄격한 API 규칙이 있음. 팀은 Claude가 그 파일을 다룰 때 규칙을 따르되, 모든 세션 컨텍스트에 넣고 싶지는 않음. 무엇을 써야 하는가?`,
       opts:[
@@ -359,7 +359,7 @@ allowed-tools: Bash(npm run build) Read     <span class="an">← 이 차례에 �
                 `<b>D:</b> 하위 에이전트의 컨텍스트는 메인 대화와 분리되어 규칙이 전달되지 않음.`]},
       principle:"원칙 ④ 모델이 읽는 곳에 지침" },
 
-    { ts:"3.2", lvl:"실전",
+    { ts:"3.2", sc:"dvs3", lvl:"실전",
       q:`Before each feature, a developer asks Claude Code to research how a subsystem works. The research reads 60 files and fills the main conversation with output the developer never refers to again. Which extension BEST addresses this?`,
       ko:`개발자가 기능을 만들기 전마다 Claude Code에게 하위 시스템의 작동 방식을 조사시킴. 조사는 파일 60개를 읽고, 개발자가 다시 보지 않을 출력으로 메인 대화를 채움. 이 문제를 가장 잘 해결하는 확장은 무엇인가?`,
       opts:[
@@ -374,7 +374,7 @@ allowed-tools: Bash(npm run build) Read     <span class="an">← 이 차례에 �
                 `<b>D:</b> 현재 모델은 모두 100만 토큰 창이며, 무관한 출력이 쌓이는 문제는 그대로임.`]},
       principle:"원칙 ④ 모델이 읽는 곳에 지침" },
 
-    { ts:"3.2", lvl:"실전",
+    { ts:"3.2", sc:"dvs3", lvl:"실전",
       q:`A team wants every file Claude Code edits to be formatted with Prettier immediately, with no exceptions and without relying on Claude to remember. Which mechanism should they use?`,
       ko:`팀은 Claude Code가 수정하는 모든 파일을 예외 없이, Claude가 기억하는 것에 기대지 않고 바로 Prettier로 정리하고 싶음. 어떤 방식을 써야 하는가?`,
       opts:[

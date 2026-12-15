@@ -101,7 +101,7 @@ window.CCAO.p4 = { id:"p4", lessons:[
       </table></div>
       <p class="cap">출처: <a href="https://platform.claude.com/docs/ko/test-and-evaluate/develop-tests" target="_blank" rel="noopener">성공 기준과 평가 만들기 ↗</a>, <a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents" target="_blank" rel="noopener">에이전트 평가(영어) ↗</a></p>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: A judge nobody checked", ts:"4.1",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: A judge nobody checked", ts:"4.1", sc:"dvs1",
      q:`A team uses Claude as an LLM judge to score 5,000 support replies a day for "policy compliance." Scores look excellent, but a manual audit of 50 replies finds that the judge passed 9 replies that violated the refund policy. What should the team do FIRST?`,
      ko:`팀이 Claude를 LLM 채점자로 써서 하루 5,000건의 지원 답변을 "정책 준수"로 채점함. 점수는 매우 좋은데, 50건을 사람이 감사해 보니 환불 정책을 어긴 답변 9건을 채점자가 통과시켰음. 팀이 가장 먼저 해야 할 일은 무엇인가?`,
      opts:[
@@ -117,7 +117,7 @@ window.CCAO.p4 = { id:"p4", lessons:[
      principle:"원칙 ⑤ 측정 후 최적화",
      hint:`채점자 자체를 무엇과 비교해야 믿을 수 있는지 생각할 것.`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Measuring the right thing", ts:"4.1",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Measuring the right thing", ts:"4.1", sc:"dvs2",
      q:`A fraud-screening step flags transactions for human review. Fraud is about 1% of traffic. A new prompt raises overall accuracy from 97% to 99%, and the team wants to ship it. Missing fraud is far more costly than reviewing a false alarm. Which evaluation result should decide the release?`,
      ko:`사기 탐지 단계가 거래를 사람 검토 대상으로 표시함. 사기는 전체의 약 1%임. 새 프롬프트가 전체 정확도를 97%에서 99%로 올렸고, 팀은 배포하려 함. 사기를 놓치는 비용이 잘못된 경보를 검토하는 비용보다 훨씬 큼. 배포를 결정할 평가 결과는 무엇인가?`,
      opts:[
@@ -196,7 +196,7 @@ window.CCAO.p4 = { id:"p4", lessons:[
         </ul>
       </div>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Truncated JSON", ts:"4.2",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Truncated JSON", ts:"4.2", sc:"dvs2",
      q:`An extraction service parses Claude's reply as JSON. About 3% of long contracts fail with "Unexpected end of JSON input." The developer's fix so far is to retry failures and to add "Always return complete JSON" to the prompt, which has not helped. The trace for a failure shows stop_reason "max_tokens." What is the cause, and what is the right fix?`,
      ko:`추출 서비스가 Claude의 답을 JSON으로 파싱함. 긴 계약서의 약 3%가 "Unexpected end of JSON input"으로 실패함. 개발자는 지금까지 실패를 재시도하고 프롬프트에 "항상 완전한 JSON을 반환할 것"을 추가했지만 효과가 없었음. 실패 사례의 트레이스를 보면 stop_reason이 "max_tokens"임. 원인과 맞는 해결책은 무엇인가?`,
      opts:[
@@ -212,7 +212,7 @@ window.CCAO.p4 = { id:"p4", lessons:[
      principle:"원칙 ③ 원인 층 찾기",
      hint:`트레이스의 stop_reason이 무엇을 알려 주는지부터 볼 것.`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Suggestions instead of edits", ts:"4.2",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Suggestions instead of edits", ts:"4.2", sc:"dvs3",
      q:`An internal coding agent receives tickets such as "Can you suggest how to fix the date parsing bug in utils.py?" Engineers expect the file to be changed, but the agent replies with a description of possible fixes and makes no edits. Tool definitions and permissions are correct. Which change addresses the cause?`,
      ko:`사내 코딩 에이전트가 "utils.py의 날짜 파싱 버그를 어떻게 고칠지 제안해 줄래?" 같은 티켓을 받음. 엔지니어는 파일이 수정되길 기대하지만, 에이전트는 가능한 수정 방법을 설명만 하고 파일은 바꾸지 않음. 도구 정의와 권한은 정상임. 원인을 고치는 변경은 무엇인가?`,
      opts:[
@@ -238,7 +238,7 @@ window.CCAO.p4 = { id:"p4", lessons:[
   /* ================= D4 미니테스트 ================= */
   { id:"d4test", type:"test", title:"D4 미니테스트 · 6문항", questions:[
 
-    { ts:"4.1", lvl:"기초",
+    { ts:"4.1", sc:"dvs2", lvl:"기초",
       q:`A team must choose how to grade a new eval of 2,000 cases where the expected answer is one of five category labels. Which grading method should they use?`,
       ko:`팀이 기대 답이 다섯 분류 이름 중 하나인 2,000건 평가의 채점 방식을 정해야 함. 어떤 채점 방식을 써야 하는가?`,
       opts:[
@@ -253,7 +253,7 @@ window.CCAO.p4 = { id:"p4", lessons:[
                 `<b>D:</b> 길이는 정답 여부와 관계없음.`]},
       principle:"원칙 ⑤ 측정 후 최적화" },
 
-    { ts:"4.1", lvl:"실전",
+    { ts:"4.1", sc:"dvs1", lvl:"실전",
       q:`A refund agent should always call verify_order before issue_refund, and it should never refund more than the order total. The team's current eval only checks whether the final reply sounds polite and helpful. What should they add?`,
       ko:`환불 에이전트는 issue_refund 전에 항상 verify_order를 불러야 하고, 주문 금액보다 많이 환불하면 절대 안 됨. 팀의 현재 평가는 최종 답이 정중하고 도움이 되는지만 봄. 무엇을 추가해야 하는가?`,
       opts:[
@@ -268,7 +268,7 @@ window.CCAO.p4 = { id:"p4", lessons:[
                 `<b>D:</b> 느리고 간접적이며 잘못된 환불을 잡지 못함.`]},
       principle:"원칙 ① 결정적 통제" },
 
-    { ts:"4.1", lvl:"실전",
+    { ts:"4.1", sc:"dvs3", lvl:"실전",
       q:`An agent that fixes failing tests is scored by checking whether it ran the exact sequence of tools the team expected. A new model version scores lower, yet engineers notice it fixes more bugs using a shorter path. What change to the eval is MOST appropriate?`,
       ko:`실패한 테스트를 고치는 에이전트를, 팀이 예상한 도구 순서를 정확히 따랐는지로 채점함. 새 모델 버전은 점수가 낮은데, 엔지니어가 보니 더 짧은 경로로 더 많은 버그를 고침. 평가를 어떻게 바꾸는 것이 가장 맞는가?`,
       opts:[
@@ -283,7 +283,7 @@ window.CCAO.p4 = { id:"p4", lessons:[
                 `<b>D:</b> 측정 가능한 결과를 버리고 주관적 판단에 기댐.`]},
       principle:"원칙 ⑤ 측정 후 최적화" },
 
-    { ts:"4.2", lvl:"기초",
+    { ts:"4.2", sc:"dvs1", lvl:"기초",
       q:`A response returns HTTP 200 with stop_reason "refusal" and stop_details.category "reasoning_extraction." The system prompt asks the model to write its step-by-step reasoning inside <thinking> tags before every answer. What is the right fix?`,
       ko:`응답이 HTTP 200, stop_reason "refusal", stop_details.category "reasoning_extraction"으로 옴. 시스템 프롬프트는 모든 답 앞에 <thinking> 태그 안에 단계별 추론을 쓰라고 요구함. 맞는 해결책은 무엇인가?`,
       opts:[
@@ -298,7 +298,7 @@ window.CCAO.p4 = { id:"p4", lessons:[
                 `<b>D:</b> explanation 문구는 바뀔 수 있어 파싱하지 말고 표시만 해야 함.`]},
       principle:"원칙 ② 문서화된 API 의미" },
 
-    { ts:"4.2", lvl:"실전",
+    { ts:"4.2", sc:"dvs1", lvl:"실전",
       q:`Users report that a multi-turn assistant sometimes answers questions about the wrong customer account. The prompt template has not changed. A trace of one failure shows the retrieved account record in the request belongs to a different customer ID than the one in the user's session. Where does the failure originate, and what should be fixed?`,
       ko:`여러 차례 대화하는 어시스턴트가 가끔 다른 고객 계정에 대해 답한다는 신고가 들어옴. 프롬프트 템플릿은 바뀌지 않았음. 실패 사례 하나의 트레이스를 보면 요청에 들어간 계정 기록의 고객 ID가 사용자 세션의 고객 ID와 다름. 실패는 어디서 생겼고 무엇을 고쳐야 하는가?`,
       opts:[
@@ -313,7 +313,7 @@ window.CCAO.p4 = { id:"p4", lessons:[
                 `<b>D:</b> 캐시는 같은 앞부분만 재사용하며 다른 고객 자료를 섞지 않음.`]},
       principle:"원칙 ③ 원인 층 찾기" },
 
-    { ts:"4.2", lvl:"실전",
+    { ts:"4.2", sc:"dvs4", lvl:"실전",
       q:`A long-running planning assistant follows the user's constraint "budget under $5,000" for the first hour, but after automatic compaction it starts proposing options well over budget. Which change addresses the cause?`,
       ko:`장시간 실행되는 기획 어시스턴트가 처음 한 시간은 사용자의 조건 "예산 5,000달러 미만"을 지키다가, 자동 압축 뒤부터 예산을 크게 넘는 안을 내놓기 시작함. 원인을 고치는 변경은 무엇인가?`,
       opts:[

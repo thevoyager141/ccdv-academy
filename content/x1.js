@@ -1,7 +1,7 @@
 /* 추가 문항: D1 에이전트와 워크플로 (모의고사 풀과 미니테스트 교체 문항) */
 window.CCAO_EXTRA.push(
 
-  { ts:"1.1", lvl:"기초",
+  { ts:"1.1", sc:"dvs3", lvl:"기초",
     q:`A team wants a long-running coding agent that executes commands in an isolated sandbox, keeps its session state between interactions, and requires no container infrastructure from the team. There is no zero-data-retention requirement. Which runtime fits BEST?`,
     ko:`팀이 격리된 샌드박스에서 명령을 실행하고, 상호작용 사이에 세션 상태를 유지하며, 팀이 컨테이너 인프라를 운영할 필요가 없는 장시간 코딩 에이전트를 원함. 데이터 무보존(ZDR) 요구는 없음. 가장 맞는 실행 환경은 무엇인가?`,
     opts:[
@@ -16,7 +16,7 @@ window.CCAO_EXTRA.push(
               `<b>D:</b> 배치는 비동기 대량 처리용이며 상호작용 세션이 아님.`]},
     principle:"원칙 ⑤ 측정 후 최적화" },
 
-  { ts:"1.1", lvl:"실전",
+  { ts:"1.1", sc:"dvs4", lvl:"실전",
     q:`A market-research agent must compare five independent regional markets. Each region requires reading 30 to 50 sources, and auditors need to see which sources supported each region's conclusion. A single agent currently runs out of context halfway through. Which architecture BEST fits?`,
     ko:`시장 조사 에이전트가 서로 독립적인 지역 시장 5곳을 비교해야 함. 지역마다 자료 30~50개를 읽어야 하고, 감사 담당자는 지역별 결론을 뒷받침한 자료를 확인해야 함. 지금은 에이전트 하나가 중간에 컨텍스트를 다 씀. 가장 맞는 구조는 무엇인가?`,
     opts:[
@@ -31,7 +31,7 @@ window.CCAO_EXTRA.push(
               `<b>D:</b> 비교와 종합을 자동화하지 못하고 감사 추적도 흩어짐.`]},
     principle:"원칙 ③ 원인 층 찾기" },
 
-  { ts:"1.2", lvl:"기초",
+  { ts:"1.2", sc:"dvs3", lvl:"기초",
     q:`A CI job runs an Agent SDK agent on a shared build server. The team finds that the agent picks up a developer's personal settings and CLAUDE.md files from the machine. They want the agent to load no filesystem settings at all. What should they set?`,
     ko:`CI 작업이 공용 빌드 서버에서 Agent SDK 에이전트를 실행함. 팀은 에이전트가 그 컴퓨터에 있는 개발자의 개인 설정과 CLAUDE.md를 읽는 것을 발견함. 에이전트가 파일 시스템 설정을 전혀 읽지 않게 하려면 무엇을 설정해야 하는가?`,
     opts:[
@@ -46,7 +46,7 @@ window.CCAO_EXTRA.push(
               `<b>D:</b> 권한 모드는 도구 실행을 정할 뿐 설정 로딩과 관계없음.`]},
     principle:"원칙 ② 문서화된 API 의미" },
 
-  { ts:"1.2", lvl:"실전",
+  { ts:"1.2", sc:"dvs4", lvl:"실전",
     q:`An Agent SDK agent has a PreToolUse hook that returns "allow" for any rm command inside tmp/, so cleanup runs without prompts. The project settings also contain the deny rule "Bash(rm *)". Cleanup commands are still blocked. What explains this, and what is the correct fix?`,
     ko:`Agent SDK 에이전트에 tmp/ 안의 rm 명령이면 "allow"를 돌려주는 PreToolUse 훅이 있어 정리 작업이 확인 없이 돌게 함. 프로젝트 설정에는 "Bash(rm *)" 거부 규칙도 있음. 정리 명령이 여전히 차단됨. 원인과 맞는 해결책은 무엇인가?`,
     opts:[
@@ -61,7 +61,7 @@ window.CCAO_EXTRA.push(
               `<b>D:</b> 거부 규칙은 bypassPermissions를 포함한 모든 모드에서 적용됨.`]},
     principle:"원칙 ① 결정적 통제" },
 
-  { ts:"1.3", lvl:"기초",
+  { ts:"1.3", sc:"dvs4", lvl:"기초",
     q:`A Messages API agent uses web search, a server tool. On complex questions, the response sometimes ends with stop_reason "pause_turn" and an incomplete answer, which the app shows to the user as final. What should the loop do?`,
     ko:`Messages API 에이전트가 서버 도구인 웹 검색을 씀. 복잡한 질문에서 응답이 가끔 stop_reason "pause_turn"과 미완성 답으로 끝나고, 앱은 이를 최종 답으로 사용자에게 보여 줌. 루프는 어떻게 해야 하는가?`,
     opts:[
@@ -76,7 +76,7 @@ window.CCAO_EXTRA.push(
               `<b>D:</b> 웹 검색은 서버 도구라 Anthropic 쪽에서 실행됨. 직접 실행하는 도구는 tool_use로 멈춤.`]},
     principle:"원칙 ② 문서화된 API 의미" },
 
-  { ts:"1.3", lvl:"실전",
+  { ts:"1.3", sc:"dvs3", lvl:"실전",
     q:`A personal coding agent built on the Messages API starts every session without knowing the user's preferred test framework, naming rules, or decisions from past sessions, so the user repeats them each time. The team does not want to grow the system prompt with every preference. Which pattern fits?`,
     ko:`Messages API로 만든 개인 코딩 에이전트가 세션마다 사용자가 선호하는 테스트 프레임워크, 이름 규칙, 지난 세션의 결정을 모른 채 시작해서 사용자가 매번 반복해서 설명함. 팀은 선호 사항이 생길 때마다 시스템 프롬프트를 늘리고 싶지 않음. 맞는 패턴은 무엇인가?`,
     opts:[

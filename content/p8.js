@@ -109,7 +109,7 @@ window.CCAO.p8 = { id:"p8", lessons:[
       </ul>
       <p class="cap">출처: <a href="https://platform.claude.com/docs/ko/agents-and-tools/tool-use/handle-tool-calls" target="_blank" rel="noopener">도구 호출 처리 ↗</a>, <a href="https://platform.claude.com/docs/ko/build-with-claude/thinking" target="_blank" rel="noopener">사고(강제 도구 사용 제한) ↗</a></p>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Wrong argument to a lookup tool", ts:"8.1",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Wrong argument to a lookup tool", ts:"8.1", sc:"dvs1",
      q:`A travel agent has a tool get_booking with one required parameter, booking_ref (string). Its description says "Gets a booking." Traces show the model often passes the traveler's email address, receives a generic "failed" error, and then tells the traveler that no booking exists. Which revision MOST reliably corrects the behavior?`,
      ko:`여행 에이전트에 get_booking 도구가 있고 필수 매개변수는 booking_ref(문자열) 하나임. 도구 설명은 "예약을 가져옴"이 전부임. 트레이스를 보면 모델이 여행자의 이메일 주소를 자주 넣고, 일반적인 "failed" 오류를 받은 뒤 여행자에게 예약이 없다고 말함. 동작을 가장 확실하게 바로잡는 수정은 무엇인가?`,
      opts:[
@@ -131,7 +131,7 @@ window.CCAO.p8 = { id:"p8", lessons:[
               {t:`시스템 프롬프트는 도구 사용에 영향을 주지 못하기 때문임`} ],
        explain:`잘못된 인자의 원인은 모델이 읽는 도구 정의에 있음. 고칠 위치도 그곳임.` }},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Bloated tool results", ts:"8.1",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Bloated tool results", ts:"8.1", sc:"dvs1",
      q:`A CRM agent's search_accounts tool returns the full raw API response for each match, about 3,000 tokens per account with dozens of internal fields. After a few searches, the agent loses track of the user's request and costs have tripled. The agent only needs the account ID, name, owner, and renewal date to continue. What is the MOST appropriate change?`,
      ko:`CRM 에이전트의 search_accounts 도구가 일치하는 계정마다 원본 API 응답 전체를 돌려줌. 계정당 약 3,000토큰이고 내부 필드가 수십 개임. 검색을 몇 번 하면 에이전트가 사용자의 요청을 놓치고 비용은 세 배가 됨. 에이전트가 다음 단계로 가는 데 필요한 것은 계정 ID, 이름, 담당자, 갱신일뿐임. 가장 적절한 변경은 무엇인가?`,
      opts:[
@@ -209,7 +209,7 @@ claude mcp add --transport stdio --scope project db -- npx db-mcp-server   <span
       </ul>
       <p class="cap">출처: <a href="https://code.claude.com/docs/ko/mcp" target="_blank" rel="noopener">Claude Code MCP ↗</a>, <a href="https://platform.claude.com/docs/ko/agents-and-tools/mcp-connector" target="_blank" rel="noopener">MCP 커넥터 ↗</a></p>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Sharing a team server", ts:"8.2",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Sharing a team server", ts:"8.2", sc:"dvs3",
      q:`A team builds an MCP server for their internal ticket system. Every developer on the repository should get it automatically when they clone the project, and the server needs each developer's personal API token. Where and how should the team configure it in Claude Code?`,
      ko:`팀이 사내 티켓 시스템용 MCP 서버를 만듦. 저장소의 모든 개발자가 프로젝트를 내려받으면 자동으로 이 서버를 쓸 수 있어야 하고, 서버에는 개발자마다 개인 API 토큰이 필요함. Claude Code에서 어디에 어떻게 설정해야 하는가?`,
      opts:[
@@ -225,7 +225,7 @@ claude mcp add --transport stdio --scope project db -- npx db-mcp-server   <span
      principle:"원칙 ⑥ 최소 권한과 신뢰 경계",
      hint:`범위마다 공유 여부와 저장 위치를 떠올릴 것.`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Local server from the API", ts:"8.2",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Local server from the API", ts:"8.2", sc:"dvs3",
      q:`A developer wrote a stdio MCP server that reads files on their laptop. It works in Claude Code. They now try to use it from a backend service through the Messages API MCP connector by passing the server's launch command in mcp_servers, and the request fails. What is the MOST appropriate path?`,
      ko:`개발자가 노트북의 파일을 읽는 stdio MCP 서버를 만들었고 Claude Code에서는 잘 동작함. 이제 백엔드 서비스에서 Messages API MCP 커넥터로 쓰려고 mcp_servers에 서버 실행 명령을 넣었더니 요청이 실패함. 가장 적절한 방법은 무엇인가?`,
      opts:[
@@ -268,7 +268,7 @@ claude mcp add --transport stdio --scope project db -- npx db-mcp-server   <span
       </ul>
       <p class="cap">출처: <a href="https://platform.claude.com/docs/ko/agents-and-tools/agent-skills/overview" target="_blank" rel="noopener">에이전트 스킬 ↗</a>, <a href="https://platform.claude.com/docs/ko/agents-and-tools/tool-use/overview" target="_blank" rel="noopener">도구 사용 ↗</a></p>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Company report procedure", ts:"8.3",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Company report procedure", ts:"8.3", sc:"dvs2",
      q:`A consultancy wants Claude to produce client status reports in a fixed format: pull numbers from a provided spreadsheet, apply the firm's risk rubric, and fill a branded template. The procedure must be reusable in Claude Code and in the API, and should not occupy context when no report is being written. Which mechanism BEST fits?`,
      ko:`컨설팅사는 Claude가 정해진 형식의 고객 현황 보고서를 만들길 원함. 제공된 스프레드시트에서 수치를 가져오고, 회사의 위험 평가 기준을 적용하고, 브랜드 양식을 채우는 절차임. 이 절차는 Claude Code와 API에서 재사용할 수 있어야 하고, 보고서를 쓰지 않을 때는 컨텍스트를 차지하지 않아야 함. 가장 적합한 방식은 무엇인가?`,
      opts:[
@@ -284,7 +284,7 @@ claude mcp add --transport stdio --scope project db -- npx db-mcp-server   <span
      principle:"원칙 ④ 모델이 읽는 곳에 지침",
      hint:`이것이 외부 시스템과의 연결인지, 작업 절차인지 구분할 것.`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: One system, many clients", ts:"8.3",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: One system, many clients", ts:"8.3", sc:"dvs3",
      q:`A platform team owns the company's inventory system. Developers want to query and update inventory from Claude Code, a customer-facing support app built on the Agent SDK, and analysts' Claude desktop app. The platform team wants to maintain one integration and control authentication centrally. Which mechanism BEST fits?`,
      ko:`플랫폼 팀이 회사 재고 시스템을 관리함. 개발자들은 Claude Code, Agent SDK로 만든 고객 지원 앱, 분석가의 Claude 데스크톱 앱에서 재고를 조회하고 수정하고 싶어 함. 플랫폼 팀은 연결 하나만 관리하고 인증을 한곳에서 통제하길 원함. 가장 적합한 방식은 무엇인가?`,
      opts:[
@@ -304,7 +304,7 @@ claude mcp add --transport stdio --scope project db -- npx db-mcp-server   <span
   /* ================= D8 미니테스트 ================= */
   { id:"d8test", type:"test", title:"D8 미니테스트 · 6문항", questions:[
 
-    { ts:"8.1", lvl:"기초",
+    { ts:"8.1", sc:"dvs4", lvl:"기초",
       q:`An agent has eleven separate tools for one project-management service: create_task, update_task, close_task, list_tasks, and so on. Traces show frequent selection of the wrong tool. What change does Anthropic's tool guidance recommend FIRST?`,
       ko:`에이전트에 한 프로젝트 관리 서비스를 위한 도구가 11개 따로 있음. create_task, update_task, close_task, list_tasks 등임. 트레이스를 보면 잘못된 도구를 자주 고름. Anthropic의 도구 지침이 먼저 권하는 변경은 무엇인가?`,
       opts:[
@@ -319,7 +319,7 @@ claude mcp add --transport stdio --scope project db -- npx db-mcp-server   <span
                 `<b>D:</b> 강제 호출은 잘못된 선택의 원인을 고치지 못하고, 최신 상위 모델에서는 거절됨.`]},
       principle:"원칙 ④ 모델이 읽는 곳에 지침" },
 
-    { ts:"8.1", lvl:"실전",
+    { ts:"8.1", sc:"dvs1", lvl:"실전",
       q:`An agent's refund tool can move money. The product team wants Claude to propose refunds freely, but no refund may execute unless a support lead approves it in the dashboard. Which design MOST reliably meets this requirement?`,
       ko:`에이전트의 환불 도구는 실제로 돈을 이동시킴. 제품팀은 Claude가 환불을 자유롭게 제안하길 원하지만, 지원 팀장이 대시보드에서 승인하기 전에는 어떤 환불도 실행되면 안 됨. 이 요구를 가장 확실하게 충족하는 설계는 무엇인가?`,
       opts:[
@@ -334,7 +334,7 @@ claude mcp add --transport stdio --scope project db -- npx db-mcp-server   <span
                 `<b>D:</b> 작은 금액이라도 승인 없이 실행됨.`]},
       principle:"원칙 ① 결정적 통제" },
 
-    { ts:"8.1", lvl:"실전",
+    { ts:"8.1", sc:"dvs2", lvl:"실전",
       q:`A team migrates an extraction step to Claude Opus 5.5. The old code used tool_choice {"type": "tool", "name": "record_invoice"} to guarantee a JSON object, and now every request fails with a 400 error. The team still needs schema-valid output. What should they do?`,
       ko:`팀이 추출 단계를 Claude Opus 5.5로 옮김. 예전 코드는 JSON 객체를 보장하려고 tool_choice {"type": "tool", "name": "record_invoice"}를 썼는데, 이제 모든 요청이 400 오류로 실패함. 팀은 여전히 스키마에 맞는 출력이 필요함. 어떻게 해야 하는가?`,
       opts:[
@@ -349,7 +349,7 @@ claude mcp add --transport stdio --scope project db -- npx db-mcp-server   <span
                 `<b>D:</b> any도 강제 도구 사용이라 같은 오류가 남.`]},
       principle:"원칙 ② 문서화된 API 의미" },
 
-    { ts:"8.2", lvl:"기초",
+    { ts:"8.2", sc:"dvs3", lvl:"기초",
       q:`Which MCP server primitive is designed to be invoked by the model when it decides an action is needed, such as creating a ticket?`,
       ko:`티켓 만들기처럼 동작이 필요하다고 모델이 판단할 때 호출하도록 설계된 MCP 서버 요소는 무엇인가?`,
       opts:[
@@ -364,7 +364,7 @@ claude mcp add --transport stdio --scope project db -- npx db-mcp-server   <span
                 `<b>D:</b> 전송 방식은 클라이언트와 서버의 통신 방법이며 서버가 제공하는 요소가 아님.`]},
       principle:"원칙 ② 문서화된 API 의미" },
 
-    { ts:"8.2", lvl:"실전",
+    { ts:"8.2", sc:"dvs3", lvl:"실전",
       q:`A developer adds a personal experimental MCP server with claude mcp add and no scope flag. A teammate pulls the repository and does not see the server. The developer expected teammates to get it. What explains this, and what is the fix?`,
       ko:`개발자가 범위 옵션 없이 claude mcp add로 개인 실험용 MCP 서버를 추가함. 동료가 저장소를 받았는데 서버가 보이지 않음. 개발자는 동료도 받을 것으로 기대했음. 원인과 해결책은 무엇인가?`,
       opts:[
@@ -379,7 +379,7 @@ claude mcp add --transport stdio --scope project db -- npx db-mcp-server   <span
                 `<b>D:</b> 기본값은 사용자 범위가 아니라 로컬 범위이며 운영체제와 관계없음.`]},
       principle:"원칙 ③ 원인 층 찾기" },
 
-    { ts:"8.3", lvl:"실전", multi:2,
+    { ts:"8.3", sc:"dvs1", lvl:"실전", multi:2,
       q:`A team is deciding how to give Claude two new capabilities: (1) calculating statistics on CSV files that users upload, and (2) looking up live order status in the company's private order database. Which TWO choices BEST fit? (Select TWO.)`,
       ko:`팀이 Claude에게 새 기능 두 가지를 주는 방법을 정하고 있음. (1) 사용자가 올린 CSV 파일의 통계 계산, (2) 회사의 비공개 주문 데이터베이스에서 실시간 주문 상태 조회. 가장 적합한 선택 두 가지는 무엇인가? (두 개 선택)`,
       opts:[

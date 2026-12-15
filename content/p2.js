@@ -110,7 +110,7 @@ message_delta의 stop_reason이 max_tokens이면 잘린 답으로 표시하거�
       </table></div>
       <p class="cap">출처: <a href="https://platform.claude.com/docs/ko/build-with-claude/streaming" target="_blank" rel="noopener">스트리밍 ↗</a>, <a href="https://platform.claude.com/docs/ko/build-with-claude/batch-processing" target="_blank" rel="noopener">배치 처리 ↗</a></p>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Answers that silently stop", ts:"2.1",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Answers that silently stop", ts:"2.1", sc:"dvs1",
      q:`A writing assistant streams answers from the Messages API. Its handler appends text from content_block_delta events and marks the answer complete when it sees message_stop. Users report that long answers sometimes stop mid-sentence and are still shown as complete. The handler never inspects message_delta events. Which change MOST directly fixes the defect?`,
      ko:`글쓰기 도우미가 Messages API의 답변을 스트리밍으로 받음. 처리 코드는 content_block_delta 이벤트의 글을 이어 붙이고 message_stop을 보면 답변을 완료로 표시함. 사용자들은 긴 답변이 가끔 문장 중간에 멈추는데도 완료로 표시된다고 보고함. 처리 코드는 message_delta 이벤트를 전혀 확인하지 않음. 결함을 가장 직접적으로 고치는 변경은 무엇인가?`,
      opts:[
@@ -132,7 +132,7 @@ message_delta의 stop_reason이 max_tokens이면 잘린 답으로 표시하거�
               {t:`content_block_delta에는 글이 일부만 들어 있기 때문임`} ],
        explain:`스트림에서 중지 이유는 message_delta 한 곳에서만 전달됨. 그 값을 읽지 않으면 잘린 답과 완성된 답을 구분할 수 없음.` }},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Nightly ticket tagging", ts:"2.1",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Nightly ticket tagging", ts:"2.1", sc:"dvs2",
      q:`A company tags 60,000 support tickets every night with a category and priority. Nobody reads the results until 9 a.m., and the team wants to cut cost without changing the model or the prompt. Each ticket is processed independently. What is the MOST appropriate approach?`,
      ko:`한 회사가 매일 밤 지원 티켓 6만 건에 분류와 우선순위를 붙임. 아침 9시 전에는 아무도 결과를 보지 않고, 팀은 모델과 프롬프트를 바꾸지 않고 비용을 줄이고 싶어 함. 티켓은 각각 독립적으로 처리됨. 가장 적절한 방법은 무엇인가?`,
      opts:[
@@ -200,7 +200,7 @@ Claude API&nbsp;&nbsp;<span class="an">← 요청에 담긴 것만 봄</span>
       </table></div>
       <p class="cap">출처: <a href="https://platform.claude.com/docs/ko/build-with-claude/working-with-messages" target="_blank" rel="noopener">Messages API 사용 ↗</a>, <a href="https://platform.claude.com/docs/ko/build-with-claude/files" target="_blank" rel="noopener">Files API ↗</a></p>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Works in chat, fails in code", ts:"2.2",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Works in chat, fails in code", ts:"2.2", sc:"dvs1",
      q:`A product manager tested a prompt in the claude.ai app, where Claude answered politely and refused to give legal advice. A developer copies the same user message into a Messages API call with no system prompt. The API answers bluntly and gives detailed legal guidance. What BEST explains the difference, and what should the developer do?`,
      ko:`프로덕트 매니저가 claude.ai 앱에서 프롬프트를 시험했을 때 Claude는 정중하게 답하고 법률 자문은 거절했음. 개발자가 같은 사용자 메시지를 시스템 프롬프트 없이 Messages API 호출에 넣음. API는 퉁명스럽게 답하고 자세한 법률 안내까지 줌. 차이를 가장 잘 설명하는 것과 개발자가 할 일은 무엇인가?`,
      opts:[
@@ -216,7 +216,7 @@ Claude API&nbsp;&nbsp;<span class="an">← 요청에 담긴 것만 봄</span>
      principle:"원칙 ③ 원인 층 찾기",
      hint:`두 환경에서 Claude가 받는 지시가 같은지부터 비교할 것.`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Shared uploads across tenants", ts:"2.2",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Shared uploads across tenants", ts:"2.2", sc:"dvs2",
      q:`A multi-tenant SaaS app uploads each customer's contracts with the Files API using one workspace API key, then lets users ask questions by sending a file_id. A security review finds that a user who guesses another customer's file_id can get answers about that customer's contract. Which change BEST fixes the boundary?`,
      ko:`여러 고객사가 쓰는 SaaS 앱이 작업 공간 API 키 하나로 고객사별 계약서를 Files API에 올리고, 사용자가 file_id를 보내 질문하게 함. 보안 검토에서 다른 고객사의 file_id를 알아낸 사용자가 그 고객사 계약서에 대한 답을 받을 수 있음이 발견됨. 경계를 가장 잘 바로잡는 변경은 무엇인가?`,
      opts:[
@@ -291,7 +291,7 @@ Claude API&nbsp;&nbsp;<span class="an">← 요청에 담긴 것만 봄</span>
       </ul>
       <p class="cap">출처: <a href="https://code.claude.com/docs/ko/headless" target="_blank" rel="noopener">비대화형 실행 ↗</a>, <a href="https://code.claude.com/docs/ko/github-actions" target="_blank" rel="noopener">GitHub Actions ↗</a></p>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Permission that only works locally", ts:"2.3",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Permission that only works locally", ts:"2.3", sc:"dvs3",
      q:`A developer allows the agent to run the test command by adding a rule to .claude/settings.local.json. Locally, tests run without prompts. In CI, the same headless run stops at the test step because no allow rule matches. The team wants the rule to apply for everyone and in CI. What should the developer do?`,
      ko:`한 개발자가 .claude/settings.local.json에 규칙을 추가해 에이전트가 테스트 명령을 실행하도록 허용함. 자기 컴퓨터에서는 묻지 않고 테스트가 실행됨. CI에서는 같은 비대화형 실행이 맞는 허용 규칙이 없어 테스트 단계에서 멈춤. 팀은 이 규칙이 모든 사람과 CI에 적용되길 원함. 개발자는 무엇을 해야 하는가?`,
      opts:[
@@ -307,7 +307,7 @@ Claude API&nbsp;&nbsp;<span class="an">← 요청에 담긴 것만 봄</span>
      principle:"원칙 ③ 원인 층 찾기",
      hint:`각 설정 파일이 누구에게 적용되고 git에 올라가는지 확인할 것.`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Silent behavior change", ts:"2.3", multi:2,
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Silent behavior change", ts:"2.3", sc:"dvs2", multi:2,
      q:`A classification service's config file sets the model to an alias that points to the newest version of an older model family. One morning, accuracy on the team's dashboard drops by six points with no code change. The team wants upstream model changes to stop reaching production without review. Which TWO changes BEST achieve this? (Select TWO.)`,
      ko:`분류 서비스의 설정 파일이 이전 세대 모델군의 최신 버전을 가리키는 별칭으로 모델을 지정함. 어느 날 아침 코드 변경이 없는데 팀 대시보드의 정확도가 6포인트 떨어짐. 팀은 제공자 쪽 모델 변경이 검토 없이 운영에 반영되지 않길 원함. 이를 가장 잘 달성하는 변경 두 가지는 무엇인가? (두 개 선택)`,
      opts:[
@@ -378,7 +378,7 @@ Claude API&nbsp;&nbsp;<span class="an">← 요청에 담긴 것만 봄</span>
       </ul>
       <p class="cap">출처: <a href="https://platform.claude.com/docs/ko/build-with-claude/streaming" target="_blank" rel="noopener">스트리밍 오류 복구 ↗</a>, <a href="https://platform.claude.com/docs/ko/build-with-claude/files" target="_blank" rel="noopener">Files API ↗</a></p>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Retrying everything", ts:"2.4",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Retrying everything", ts:"2.4", sc:"dvs2",
      q:`An integration wraps every Messages API call in the same loop: on any exception, wait two seconds and retry up to ten times. Logs show three patterns: 400 errors from an unsupported parameter retried ten times, 429 errors that would succeed after the retry-after period, and 529 errors during peak hours. Which change BEST matches the documented error semantics?`,
      ko:`한 통합 코드가 모든 Messages API 호출을 같은 반복으로 감쌈. 어떤 예외든 2초 기다렸다가 최대 10번 재시도함. 로그에는 세 가지 유형이 보임. 지원하지 않는 매개변수로 인한 400 오류가 10번씩 재시도됨, retry-after 시간 뒤라면 성공했을 429 오류, 사용량이 많은 시간대의 529 오류. 문서화된 오류 의미에 가장 맞는 변경은 무엇인가?`,
      opts:[
@@ -400,7 +400,7 @@ Claude API&nbsp;&nbsp;<span class="an">← 요청에 담긴 것만 봄</span>
               {t:`재시도 횟수는 많을수록 안정성이 높아지기 때문임`} ],
        explain:`오류의 원인이 요청에 있는지 서버 상태에 있는지가 재시도 여부를 정함.` }},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Spreadsheet uploads failing", ts:"2.4",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Spreadsheet uploads failing", ts:"2.4", sc:"dvs2",
      q:`A document-analysis app uploads every user file to the Files API and references it in a document content block. PDFs and .txt files work, but every .xlsx upload produces a 400 error, and the app retries each failure three times before giving up. What is the MOST appropriate fix?`,
      ko:`문서 분석 앱이 사용자의 모든 파일을 Files API에 올리고 document 콘텐츠 블록으로 참조함. PDF와 .txt 파일은 잘 되지만 .xlsx를 올리면 매번 400 오류가 나고, 앱은 실패할 때마다 세 번 재시도한 뒤 포기함. 가장 적절한 해결책은 무엇인가?`,
      opts:[
@@ -420,7 +420,7 @@ Claude API&nbsp;&nbsp;<span class="an">← 요청에 담긴 것만 봄</span>
   /* ================= D2 미니테스트 ================= */
   { id:"d2test", type:"test", title:"D2 미니테스트 · 6문항", questions:[
 
-    { ts:"2.1", lvl:"기초",
+    { ts:"2.1", sc:"dvs1", lvl:"기초",
       q:`A developer builds a chat feature on the Messages API. On the second user message, Claude answers as if it has never seen the first exchange. The code sends only the newest user message in each request. What is the cause?`,
       ko:`개발자가 Messages API로 채팅 기능을 만듦. 사용자의 두 번째 메시지에 Claude가 첫 대화를 본 적 없는 것처럼 답함. 코드는 요청마다 가장 최근 사용자 메시지만 보냄. 원인은 무엇인가?`,
       opts:[
@@ -435,7 +435,7 @@ Claude API&nbsp;&nbsp;<span class="an">← 요청에 담긴 것만 봄</span>
                 `<b>D:</b> 받지 않은 내용은 지시해도 기억할 수 없음.`]},
       principle:"원칙 ② 문서화된 API 의미" },
 
-    { ts:"2.1", lvl:"실전",
+    { ts:"2.1", sc:"dvs1", lvl:"실전",
       q:`A streaming handler commits each content block to the conversation history as soon as it sees content_block_stop. When a network drop interrupts a response in the middle of a tool_use block, the next request fails with a 400 error about an invalid tool_use input. What is the MOST appropriate fix?`,
       ko:`스트리밍 처리 코드가 content_block_stop을 볼 때마다 콘텐츠 블록을 대화 기록에 확정함. 네트워크가 끊겨 tool_use 블록 중간에서 응답이 멈추자, 다음 요청이 잘못된 tool_use 입력에 관한 400 오류로 실패함. 가장 적절한 해결책은 무엇인가?`,
       opts:[
@@ -450,7 +450,7 @@ Claude API&nbsp;&nbsp;<span class="an">← 요청에 담긴 것만 봄</span>
                 `<b>D:</b> 원인은 네트워크 끊김이며 출력 한도와 관계없음.`]},
       principle:"원칙 ② 문서화된 API 의미" },
 
-    { ts:"2.2", lvl:"기초",
+    { ts:"2.2", sc:"dvs1", lvl:"기초",
       q:`A single-page web app calls the Messages API directly from the browser with the team's API key embedded in the JavaScript bundle. What is the MOST appropriate design change?`,
       ko:`싱글 페이지 웹앱이 자바스크립트 번들에 팀의 API 키를 넣고 브라우저에서 Messages API를 직접 호출함. 가장 적절한 설계 변경은 무엇인가?`,
       opts:[
@@ -465,7 +465,7 @@ Claude API&nbsp;&nbsp;<span class="an">← 요청에 담긴 것만 봄</span>
                 `<b>D:</b> 관리자 키는 조직 관리용이며 노출되면 피해가 훨씬 큼.`]},
       principle:"원칙 ⑥ 최소 권한과 신뢰 경계" },
 
-    { ts:"2.3", lvl:"기초",
+    { ts:"2.3", sc:"dvs3", lvl:"기초",
       q:`A company's managed settings deny network access tools for all developers. One developer adds an allow rule for the same tool to their user settings, and another adds it to the project's shared settings. What happens?`,
       ko:`회사의 관리 설정이 모든 개발자에게 네트워크 접근 도구를 거부함. 한 개발자는 같은 도구에 대한 허용 규칙을 사용자 설정에, 다른 개발자는 프로젝트 공유 설정에 추가함. 어떻게 되는가?`,
       opts:[
@@ -480,7 +480,7 @@ Claude API&nbsp;&nbsp;<span class="an">← 요청에 담긴 것만 봄</span>
                 `<b>D:</b> 충돌은 우선순위로 정리되며 시작을 막지 않음.`]},
       principle:"원칙 ③ 원인 층 찾기" },
 
-    { ts:"2.4", lvl:"실전",
+    { ts:"2.4", sc:"dvs2", lvl:"실전",
       q:`A pipeline receives a 429 rate_limit_error. The response has no retry-after header, and retries with backoff keep failing for hours. Usage reports show the organization reached its usage tier's monthly spend cap. What should the team do?`,
       ko:`파이프라인이 429 rate_limit_error를 받음. 응답에는 retry-after 헤더가 없고, 백오프를 둔 재시도가 몇 시간째 계속 실패함. 사용량 보고서를 보면 조직이 사용 등급의 월 지출 한도에 도달했음. 팀은 무엇을 해야 하는가?`,
       opts:[
@@ -495,7 +495,7 @@ Claude API&nbsp;&nbsp;<span class="an">← 요청에 담긴 것만 봄</span>
                 `<b>D:</b> 원인은 분당 속도가 아니라 월 지출 한도임.`]},
       principle:"원칙 ② 문서화된 API 의미" },
 
-    { ts:"2.4", lvl:"실전", multi:2,
+    { ts:"2.4", sc:"dvs2", lvl:"실전", multi:2,
       q:`A report generator sends a 90-page PDF as base64 in every request, and long reports sometimes fail with timeout errors before any output arrives. The team wants fewer timeouts and less repeated upload traffic. Which TWO changes BEST address these problems? (Select TWO.)`,
       ko:`보고서 생성기가 요청마다 90쪽 PDF를 base64로 보내고, 긴 보고서는 출력이 나오기 전에 시간 초과 오류로 실패할 때가 있음. 팀은 시간 초과와 반복 업로드 트래픽을 줄이고 싶어 함. 이 문제를 가장 잘 해결하는 변경 두 가지는 무엇인가? (두 개 선택)`,
       opts:[

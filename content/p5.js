@@ -108,7 +108,7 @@ window.CCAO.p5 = { id:"p5", lessons:[
       </ul>
       <p class="cap">출처: <a href="https://platform.claude.com/docs/ko/build-with-claude/effort" target="_blank" rel="noopener">노력 수준 ↗</a>, <a href="https://platform.claude.com/docs/ko/build-with-claude/working-with-messages" target="_blank" rel="noopener">Messages API 사용 ↗</a>, <a href="https://platform.claude.com/docs/ko/api/versioning" target="_blank" rel="noopener">API 버전 ↗</a>, <a href="https://platform.claude.com/docs/ko/test-and-evaluate/strengthen-guardrails/increase-consistency" target="_blank" rel="noopener">출력 일관성 높이기 ↗</a></p>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Deterministic settings rejected", ts:"5.1",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Deterministic settings rejected", ts:"5.1", sc:"dvs2",
      q:`A team moves a contract-tagging service to Claude Opus 5.5. The old code sent temperature 0 and top_p 1 so that the same contract would always get the same tags. Every request now fails with a 400 error. The team still wants tags to be as consistent as possible. What should they do?`,
      ko:`팀이 계약서 태그 서비스를 Claude Opus 5.5로 옮김. 예전 코드는 같은 계약서에 항상 같은 태그가 붙도록 temperature 0과 top_p 1을 보냈음. 이제 모든 요청이 400 오류로 실패함. 팀은 여전히 태그가 최대한 일관되길 원함. 어떻게 해야 하는가?`,
      opts:[
@@ -124,7 +124,7 @@ window.CCAO.p5 = { id:"p5", lessons:[
      principle:"원칙 ② 문서화된 API 의미",
      hint:`거절의 원인이 어떤 매개변수에 있고, 일관성은 무엇으로 대신 확보하는지 생각할 것.`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Empty replies on a small model", ts:"5.1",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Empty replies on a small model", ts:"5.1", sc:"dvs1",
      q:`A support router on Claude Haiku 5.5 sends max_tokens 300 to keep replies short. Logs show that some hard tickets return stop_reason "max_tokens" with no text block at all, only a thinking block. What explains this, and what is the BEST fix?`,
      ko:`Claude Haiku 5.5로 만든 지원 라우터가 답을 짧게 하려고 max_tokens 300을 보냄. 로그를 보면 어려운 티켓 일부가 글 블록 없이 사고 블록만 남긴 채 stop_reason "max_tokens"로 끝남. 원인과 가장 좋은 해결책은 무엇인가?`,
      opts:[
@@ -211,7 +211,7 @@ window.CCAO.p5 = { id:"p5", lessons:[
         </ul>
       </div>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Tier for a high-volume step", ts:"5.2",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Tier for a high-volume step", ts:"5.2", sc:"dvs2",
      q:`A marketplace classifies 2 million product listings a day into 40 categories. A reply must arrive within one second, and a rules-based checker can flag misclassified items for review. A pilot on Claude Opus 5.5 meets the accuracy target, but the monthly cost is far above budget. Which approach should the team evaluate FIRST?`,
      ko:`한 마켓플레이스가 하루 200만 건의 상품 목록을 40개 분류로 나눔. 응답은 1초 안에 와야 하고, 규칙 기반 검사기가 잘못 분류된 항목을 검토 대상으로 표시할 수 있음. Claude Opus 5.5 시범 운영은 정확도 목표를 맞췄지만 월 비용이 예산을 크게 넘음. 팀이 가장 먼저 평가해야 할 방법은 무엇인가?`,
      opts:[
@@ -227,7 +227,7 @@ window.CCAO.p5 = { id:"p5", lessons:[
      principle:"원칙 ⑤ 측정 후 최적화",
      hint:`작업의 양, 지연 요구, 결과를 검사할 수 있는지 세 가지 조건이 어떤 계층을 가리키는지 생각할 것.`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: A deprecation notice", ts:"5.2",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: A deprecation notice", ts:"5.2", sc:"dvs2",
      q:`A legal-summary product pins a model that has just been marked Deprecated, with a retirement date three months away. The team has a 300-case regression eval with expected outputs. Which plan BEST manages the change?`,
      ko:`법률 요약 제품이 고정해 쓰는 모델이 방금 Deprecated로 표시되었고 종료일은 3개월 뒤임. 팀에는 기대 출력이 있는 300건 회귀 평가가 있음. 이 변화를 가장 잘 관리하는 계획은 무엇인가?`,
      opts:[
@@ -355,7 +355,7 @@ window.CCAO.p5 = { id:"p5", lessons:[
       </ul>
       <p class="cap">출처: <a href="https://platform.claude.com/docs/ko/build-with-claude/batch-processing" target="_blank" rel="noopener">배치 처리 ↗</a>, <a href="https://platform.claude.com/docs/ko/build-with-claude/task-budgets" target="_blank" rel="noopener">작업 예산 ↗</a>, <a href="https://platform.claude.com/docs/en/about-claude/models/optimizing-for-cost-and-intelligence" target="_blank" rel="noopener">비용과 지능 최적화(영어) ↗</a></p>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: A timestamp in the prefix", ts:"5.3",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: A timestamp in the prefix", ts:"5.3", sc:"dvs1",
      q:`An assistant's system prompt starts with "Current time: 2026-12-02T09:14:37Z" followed by 8,000 tokens of fixed instructions, and a cache breakpoint sits at the end of the system prompt. Usage shows cache_creation_input_tokens of about 8,000 on every request and cache_read_input_tokens of 0. Which change fixes the cost without changing what the model knows?`,
      ko:`어시스턴트의 시스템 프롬프트가 "Current time: 2026-12-02T09:14:37Z"로 시작하고 그 뒤에 고정 지시 8,000토큰이 이어짐. 캐시 중단점은 시스템 프롬프트 끝에 있음. 사용량을 보면 매 요청 cache_creation_input_tokens가 약 8,000, cache_read_input_tokens는 0임. 모델이 아는 내용을 바꾸지 않고 비용을 고치는 변경은 무엇인가?`,
      opts:[
@@ -377,7 +377,7 @@ window.CCAO.p5 = { id:"p5", lessons:[
               {t:`시각 정보는 모델이 읽지 않기 때문임`} ],
        explain:`캐시 일치는 앞부분 전체가 같아야 성립함. 바뀌는 값의 위치가 캐시 효과를 결정함.` }},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: The nightly eval bill", ts:"5.3",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: The nightly eval bill", ts:"5.3", sc:"dvs2",
      q:`A team runs a 20,000-request regression eval every night on Claude Sonnet 5.5. Results are reviewed the next morning. Each request shares a 6,000-token rubric and test harness prompt. Cost data shows the eval is now a quarter of the monthly bill. Which combination gives the largest saving without changing scores?`,
      ko:`팀이 매일 밤 Claude Sonnet 5.5로 2만 건 회귀 평가를 돌림. 결과는 다음 날 아침에 검토함. 요청마다 6,000토큰짜리 채점 기준과 평가 실행 프롬프트를 공유함. 비용 데이터를 보면 이 평가가 월 청구액의 4분의 1임. 점수를 바꾸지 않고 가장 크게 절약하는 조합은 무엇인가?`,
      opts:[
@@ -397,7 +397,7 @@ window.CCAO.p5 = { id:"p5", lessons:[
   /* ================= D5 미니테스트 ================= */
   { id:"d5test", type:"test", title:"D5 미니테스트 · 6문항", questions:[
 
-    { ts:"5.1", lvl:"기초",
+    { ts:"5.1", sc:"dvs2", lvl:"기초",
       q:`A developer sends a 980,000-token prompt to a model with a 1M-token context window and sets max_tokens to 64,000. The request is accepted, but the response stops early. Which stop_reason should the developer expect, and why?`,
       ko:`개발자가 100만 토큰 컨텍스트 창 모델에 98만 토큰 프롬프트를 보내고 max_tokens를 64,000으로 설정함. 요청은 받아들여졌지만 응답이 일찍 멈춤. 어떤 stop_reason이 예상되며 그 이유는 무엇인가?`,
       opts:[
@@ -412,7 +412,7 @@ window.CCAO.p5 = { id:"p5", lessons:[
                 `<b>D:</b> 길이를 이유로 거절하는 규칙은 없음.`]},
       principle:"원칙 ② 문서화된 API 의미" },
 
-    { ts:"5.1", lvl:"실전",
+    { ts:"5.1", sc:"dvs3", lvl:"실전",
       q:`A coding agent on Claude Opus 5.5 is accurate but slow, and most of its tasks are simple renames and small edits. The team wants faster, cheaper runs on those tasks while keeping full reasoning for complex ones. Which setting change BEST fits?`,
       ko:`Claude Opus 5.5 기반 코딩 에이전트가 정확하지만 느리고, 작업 대부분은 단순한 이름 변경과 작은 수정임. 팀은 이런 작업은 더 빠르고 싸게 돌리고 복잡한 작업에는 충분한 추론을 유지하고 싶음. 가장 맞는 설정 변경은 무엇인가?`,
       opts:[
@@ -427,7 +427,7 @@ window.CCAO.p5 = { id:"p5", lessons:[
                 `<b>D:</b> 모델은 한도를 모르므로 짧게 계획하지 않음. 응답이 잘릴 뿐이며 복잡한 작업도 망가짐.`]},
       principle:"원칙 ⑤ 측정 후 최적화" },
 
-    { ts:"5.2", lvl:"기초",
+    { ts:"5.2", sc:"dvs2", lvl:"기초",
       q:`A team worries that claude-sonnet-5-5 will silently change behavior because its ID has no date, unlike older IDs such as claude-haiku-4-5-20251001. What is accurate?`,
       ko:`팀은 claude-sonnet-5-5가 claude-haiku-4-5-20251001 같은 예전 ID와 달리 날짜가 없어서 동작이 몰래 바뀔까 걱정함. 맞는 설명은 무엇인가?`,
       opts:[
@@ -442,7 +442,7 @@ window.CCAO.p5 = { id:"p5", lessons:[
                 `<b>D:</b> 종료되면 요청이 404로 실패할 뿐 다른 모델로 자동 전환되지 않음.`]},
       principle:"원칙 ② 문서화된 API 의미" },
 
-    { ts:"5.2", lvl:"실전",
+    { ts:"5.2", sc:"dvs4", lvl:"실전",
       q:`A research-report agent runs for hours and must finish multi-step analysis into a final document. On Claude Opus 5.5 at xhigh and max effort, its eval scores still fall short of the target. Cost is a secondary concern. What should the team try next?`,
       ko:`리서치 보고서 에이전트가 몇 시간 동안 실행되며 여러 단계 분석을 최종 문서로 마무리해야 함. Claude Opus 5.5를 xhigh와 max 노력 수준으로 써도 평가 점수가 목표에 못 미침. 비용은 부차적인 고려사항임. 팀이 다음에 시도할 것은 무엇인가?`,
       opts:[
@@ -457,7 +457,7 @@ window.CCAO.p5 = { id:"p5", lessons:[
                 `<b>D:</b> 토큰을 더 쓴다고 능력이 올라가지 않고, 긴 분석의 일관성이 깨짐.`]},
       principle:"원칙 ⑤ 측정 후 최적화" },
 
-    { ts:"5.3", lvl:"실전",
+    { ts:"5.3", sc:"dvs1", lvl:"실전",
       q:`A chat product caches the system prompt only. In long conversations, usage shows cache reads covering just the system prompt while input_tokens grows with every turn and dominates cost. Which change gives the biggest reduction?`,
       ko:`채팅 제품이 시스템 프롬프트만 캐시함. 긴 대화에서 사용량을 보면 캐시 읽기는 시스템 프롬프트 분량뿐이고, input_tokens는 차례마다 늘어나 비용 대부분을 차지함. 가장 크게 줄이는 변경은 무엇인가?`,
       opts:[
@@ -472,7 +472,7 @@ window.CCAO.p5 = { id:"p5", lessons:[
                 `<b>D:</b> 대화 맥락을 잃어 동작이 바뀜.`]},
       principle:"원칙 ③ 원인 층 찾기" },
 
-    { ts:"5.3", lvl:"실전", multi:2,
+    { ts:"5.3", sc:"dvs2", lvl:"실전", multi:2,
       q:`An extraction service on Claude Opus 5.5 handles 300,000 documents a month. Each request carries a fixed 12,000-token instruction and schema prefix, a document of about 3,000 tokens, and returns about 800 output tokens. Results feed a weekly report. Usage shows almost no cache reads. Which TWO changes cut the most cost without changing outputs? (Select TWO.)`,
       ko:`Claude Opus 5.5 기반 추출 서비스가 한 달에 30만 건의 문서를 처리함. 요청마다 고정된 12,000토큰 지시·스키마 앞부분, 약 3,000토큰 문서가 들어가고, 출력은 약 800토큰임. 결과는 주간 보고서에 쓰임. 사용량을 보면 캐시 읽기가 거의 없음. 출력을 바꾸지 않고 비용을 가장 많이 줄이는 변경 두 가지는? (2개 선택)`,
       opts:[

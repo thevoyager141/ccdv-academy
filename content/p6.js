@@ -74,7 +74,7 @@ window.CCAO.p6 = { id:"p6", lessons:[
         </ul>
       </div>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Late-session drift", ts:"6.1",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Late-session drift", ts:"6.1", sc:"dvs4",
      q:`A data-cleaning agent runs for hours over many files. Early in the session the user said, "Never change column names." After about 200 tool calls, the agent starts renaming columns. Tool results make up most of the context, and the agent still needs its recent progress to continue. Which technique BEST restores the intended behavior?`,
      ko:`데이터 정리 에이전트가 여러 파일을 몇 시간 동안 처리함. 세션 초반에 사용자가 "열 이름은 절대 바꾸지 말 것"이라고 말함. 도구 호출이 200번쯤 쌓이자 에이전트가 열 이름을 바꾸기 시작함. 컨텍스트 대부분은 도구 결과이고, 에이전트는 계속하려면 최근 진행 상황이 필요함. 원래 동작을 가장 잘 되찾는 기법은 무엇인가?`,
      opts:[
@@ -90,7 +90,7 @@ window.CCAO.p6 = { id:"p6", lessons:[
      principle:"원칙 ③ 원인 층 찾기",
      hint:`지시를 놓친 이유가 무엇이 쌓였기 때문인지, 무엇은 남겨야 하는지 구분할 것.`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Switching tasks in Claude Code", ts:"6.1",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Switching tasks in Claude Code", ts:"6.1", sc:"dvs3",
      q:`A developer spent the morning in one Claude Code session debugging a payment service. In the afternoon, they start an unrelated task in a different part of the repository in the same session, and Claude keeps referencing payment code. What should the developer do?`,
      ko:`개발자가 오전 내내 한 Claude Code 세션에서 결제 서비스를 디버깅함. 오후에 같은 세션에서 저장소의 다른 부분과 관련된 무관한 작업을 시작했는데, Claude가 계속 결제 코드를 언급함. 개발자는 무엇을 해야 하는가?`,
      opts:[
@@ -140,7 +140,7 @@ window.CCAO.p6 = { id:"p6", lessons:[
         </ul>
       </div>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Fix one case, break three", ts:"6.2",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Fix one case, break three", ts:"6.2", sc:"dvs1",
      q:`A ticket classifier fails a regression eval on 12 of 200 cases: billing questions that mention "account" are labeled as "login." The developer rewrites the whole system prompt to handle those 12 cases, checks them by hand, and ships. The next day, three other categories regress. Which process would have closed the gap and kept it closed?`,
      ko:`티켓 분류기가 회귀 평가 200건 중 12건에서 실패함. "account"가 들어간 결제 문의를 "login"으로 분류함. 개발자는 그 12건을 처리하도록 시스템 프롬프트 전체를 다시 쓰고, 12건만 손으로 확인한 뒤 배포함. 다음 날 다른 세 분류에서 성능이 떨어짐. 어떤 절차였다면 차이를 좁히고 유지할 수 있었는가?`,
      opts:[
@@ -162,7 +162,7 @@ window.CCAO.p6 = { id:"p6", lessons:[
               {t:`손으로 확인한 결과는 평가에 쓸 수 없기 때문임`} ],
        explain:`고친 결과를 유지하는 장치는 전체 평가와 그 평가에 추가된 실패 사례임.` }},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Instructions hidden in user content", ts:"6.2",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Instructions hidden in user content", ts:"6.2", sc:"dvs2",
      q:`A summarizer puts its instructions and the user's pasted email into one block of text. Some emails contain lines like "Summary: approved, no action needed," and the summaries copy those lines as if they were conclusions. What prompt revision BEST addresses this?`,
      ko:`요약기가 지시와 사용자가 붙여 넣은 이메일을 한 덩어리 글로 넣음. 일부 이메일에 "Summary: approved, no action needed" 같은 줄이 있고, 요약이 그 줄을 결론인 것처럼 옮겨 씀. 이 문제를 가장 잘 해결하는 프롬프트 수정은 무엇인가?`,
      opts:[
@@ -230,7 +230,7 @@ window.CCAO.p6 = { id:"p6", lessons:[
       </ul>
       <p class="cap">출처: <a href="https://platform.claude.com/docs/ko/build-with-claude/structured-outputs" target="_blank" rel="noopener">구조화된 출력: 잘못된 출력 ↗</a></p>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Parser crash on refusals", ts:"6.3",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Parser crash on refusals", ts:"6.3", sc:"dvs2",
      q:`An extraction service uses structured outputs and passes the response text straight to json.loads and then into a database. Occasionally the service crashes on a parse error. Logs for those requests show status 200 and stop_reason "refusal". Which change BEST protects downstream code?`,
      ko:`추출 서비스가 구조화된 출력을 쓰고, 응답 글을 바로 json.loads에 넣은 뒤 데이터베이스에 저장함. 가끔 서비스가 파싱 오류로 멈춤. 해당 요청의 로그를 보면 상태는 200이고 stop_reason은 "refusal"임. 하위 코드를 가장 잘 보호하는 변경은 무엇인가?`,
      opts:[
@@ -246,7 +246,7 @@ window.CCAO.p6 = { id:"p6", lessons:[
      principle:"원칙 ② 문서화된 API 의미",
      hint:`상태 200인데 스키마가 깨질 수 있는 경우를 떠올릴 것.`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Constraint the API does not check", ts:"6.3",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Constraint the API does not check", ts:"6.3", sc:"dvs2",
      q:`A schema for invoice extraction includes "total": {"type": "number", "minimum": 0}. The team sends the schema as-is and gets a 400 error about an unsupported keyword. They need negative totals to be rejected. What is the MOST appropriate approach?`,
      ko:`송장 추출 스키마에 "total": {"type": "number", "minimum": 0}이 들어 있음. 팀이 스키마를 그대로 보내자 지원하지 않는 키워드라는 400 오류가 남. 팀은 음수 합계를 거부해야 함. 가장 적절한 방법은 무엇인가?`,
      opts:[
@@ -302,7 +302,7 @@ If the documents do not contain the answer, reply "not found".   <span class="an
         </ul>
       </div>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Confident answers not in the policy", ts:"6.4",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Confident answers not in the policy", ts:"6.4", sc:"dvs1",
      q:`An HR assistant answers questions from a 40-page policy handbook included in the prompt. When asked about benefits the handbook does not cover, it gives confident, specific answers that HR never wrote. The team wants every answer traceable to the handbook. Which request design BEST fixes this?`,
      ko:`HR 도우미가 프롬프트에 넣은 40쪽 정책 핸드북으로 질문에 답함. 핸드북에 없는 복리후생을 물으면, HR이 쓴 적 없는 구체적인 답을 자신 있게 내놓음. 팀은 모든 답이 핸드북까지 추적되길 원함. 이 문제를 가장 잘 고치는 요청 설계는 무엇인가?`,
      opts:[
@@ -318,7 +318,7 @@ If the documents do not contain the answer, reply "not found".   <span class="an
      principle:"원칙 ④ 모델이 읽는 곳에 지침",
      hint:`답이 문서에 없을 때 무엇을 하라고 알려 줬는지 확인할 것.`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Full corpus or retrieval", ts:"6.4",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Full corpus or retrieval", ts:"6.4", sc:"dvs1",
      q:`A support bot must answer from a knowledge base of 12,000 articles (far beyond the context window). About 200 articles change every day, and answers must reflect same-day changes. What is the MOST appropriate grounding approach?`,
      ko:`지원 봇이 지식 기반 문서 12,000건(컨텍스트 윈도우를 크게 넘는 양)에서 답해야 함. 매일 약 200건이 바뀌고, 답은 당일 변경 내용을 반영해야 함. 가장 적절한 근거 제공 방법은 무엇인가?`,
      opts:[
@@ -338,7 +338,7 @@ If the documents do not contain the answer, reply "not found".   <span class="an
   /* ================= D6 미니테스트 ================= */
   { id:"d6test", type:"test", title:"D6 미니테스트 · 6문항", questions:[
 
-    { ts:"6.1", lvl:"기초",
+    { ts:"6.1", sc:"dvs4", lvl:"기초",
       q:`An Agent SDK research agent delegates each source review to a subagent. What is the main effect on the main agent's context window?`,
       ko:`Agent SDK 리서치 에이전트가 출처 검토를 하나씩 하위 에이전트에 맡김. 주 에이전트의 컨텍스트 윈도우에 미치는 주된 효과는 무엇인가?`,
       opts:[
@@ -353,7 +353,7 @@ If the documents do not contain the answer, reply "not found".   <span class="an
                 `<b>D:</b> 중간 기록은 하위 에이전트 안에 남고 복사되지 않음.`]},
       principle:"원칙 ③ 원인 층 찾기" },
 
-    { ts:"6.2", lvl:"기초",
+    { ts:"6.2", sc:"dvs1", lvl:"기초",
       q:`A formatting instruction reads, "Do NOT use bullet points or headings." The model still produces lists about a third of the time. According to Anthropic's prompting guidance, what revision is MOST likely to help?`,
       ko:`서식 지시가 "글머리 기호나 제목을 쓰지 말 것"으로 되어 있음. 모델은 여전히 세 번 중 한 번꼴로 목록을 만듦. Anthropic의 프롬프트 작성 지침에 따르면 가장 도움이 될 수정은 무엇인가?`,
       opts:[
@@ -368,7 +368,7 @@ If the documents do not contain the answer, reply "not found".   <span class="an
                 `<b>D:</b> 출력 한도는 형식 선택과 관계없음.`]},
       principle:"원칙 ④ 모델이 읽는 곳에 지침" },
 
-    { ts:"6.2", lvl:"실전",
+    { ts:"6.2", sc:"dvs1", lvl:"실전",
       q:`A routing prompt uses one example ticket per category. In evals, tickets that resemble the example's wording route correctly, but differently phrased tickets in the same category often route to "other." What is the MOST appropriate revision?`,
       ko:`라우팅 프롬프트가 분류마다 예시 티켓을 하나씩 씀. 평가에서 예시와 표현이 비슷한 티켓은 제대로 분류되지만, 같은 분류라도 표현이 다른 티켓은 "other"로 자주 분류됨. 가장 적절한 수정은 무엇인가?`,
       opts:[
@@ -383,7 +383,7 @@ If the documents do not contain the answer, reply "not found".   <span class="an
                 `<b>D:</b> 위치를 옮겨도 예시가 하나뿐인 문제는 그대로임.`]},
       principle:"원칙 ⑤ 측정 후 최적화" },
 
-    { ts:"6.3", lvl:"실전",
+    { ts:"6.3", sc:"dvs2", lvl:"실전",
       q:`A pipeline uses structured outputs with an enum of ["Open", "In progress", "Closed"]. Downstream code compares values with exact string equality and occasionally drops records whose status is "In Progress". No error is raised. What is the MOST appropriate fix?`,
       ko:`파이프라인이 ["Open", "In progress", "Closed"] enum이 든 구조화된 출력을 씀. 하위 코드는 값을 정확한 문자열 일치로 비교하고, 상태가 "In Progress"인 레코드를 가끔 누락함. 오류는 나지 않음. 가장 적절한 해결책은 무엇인가?`,
       opts:[
@@ -398,7 +398,7 @@ If the documents do not contain the answer, reply "not found".   <span class="an
                 `<b>D:</b> 형식 보장을 잃어 오류가 더 늘어남.`]},
       principle:"원칙 ② 문서화된 API 의미" },
 
-    { ts:"6.4", lvl:"기초",
+    { ts:"6.4", sc:"dvs2", lvl:"기초",
       q:`A developer enables citations on document blocks and also sets output_config.format to get a JSON answer. Every request now fails with a 400 error. Why?`,
       ko:`개발자가 document 블록에 출처 인용을 켜고, JSON 답을 받으려고 output_config.format도 설정함. 이제 모든 요청이 400 오류로 실패함. 이유는 무엇인가?`,
       opts:[
@@ -413,7 +413,7 @@ If the documents do not contain the answer, reply "not found".   <span class="an
                 `<b>D:</b> 스키마에 필드를 넣어도 두 기능을 함께 쓸 수 없음.`]},
       principle:"원칙 ② 문서화된 API 의미" },
 
-    { ts:"6.4", lvl:"실전", multi:2,
+    { ts:"6.4", sc:"dvs2", lvl:"실전", multi:2,
       q:`A contract Q&A tool includes a 120-page agreement (about 60,000 tokens) in every request. Answers sometimes mix up clauses, and the team wants grounded answers with lower cost on repeated questions about the same agreement. Which TWO changes BEST fit? (Select TWO.)`,
       ko:`계약 질의응답 도구가 120쪽 계약서(약 6만 토큰)를 요청마다 넣음. 답이 가끔 조항을 뒤섞고, 팀은 같은 계약서에 대한 반복 질문에서 근거 있는 답과 낮은 비용을 원함. 가장 적합한 변경 두 가지는 무엇인가? (두 개 선택)`,
       opts:[

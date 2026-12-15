@@ -6,7 +6,7 @@
 const CACHE = "ccdv-academy-v1";
 const OLD_STYLE = [];   /* 저장본을 먼저 보여 주던 예전 방식의 저장소 이름 (이 사이트는 없음) */
 const ASSETS = [
-  "./", "./index.html", "./content/p0.js", "./content/pb.js", "./content/p1.js", "./content/p2.js", "./content/p3.js", "./content/p4.js", "./content/p5.js", "./content/p6.js", "./content/p7.js", "./content/p8.js", "./content/px.js", "./content/x1.js", "./content/x2.js", "./content/g0.js", "./content/g1.js", "./content/g2.js", "./content/g3.js", "./content/g4.js", "./content/g5.js", "./content/g6.js", "./content/g7.js", "./content/g8.js", "./content/appendix.js", "./content/sprint.js"
+  "./", "./index.html", "./content/scen.js", "./content/p0.js", "./content/pb.js", "./content/p1.js", "./content/p2.js", "./content/p3.js", "./content/p4.js", "./content/p5.js", "./content/p6.js", "./content/p7.js", "./content/p8.js", "./content/px.js", "./content/x1.js", "./content/x2.js", "./content/g0.js", "./content/g1.js", "./content/g2.js", "./content/g3.js", "./content/g4.js", "./content/g5.js", "./content/g6.js", "./content/g7.js", "./content/g8.js", "./content/appendix.js", "./content/sprint.js"
 ];
 
 /* 설치: 서버에서 새로 받은 파일로 저장소를 채움 (브라우저의 임시 저장본을 쓰지 않음) */

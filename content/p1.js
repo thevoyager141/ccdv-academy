@@ -106,7 +106,7 @@ window.CCAO.p1 = { id:"p1", lessons:[
         </ul>
       </div>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Fixed claims pipeline", ts:"1.1",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Fixed claims pipeline", ts:"1.1", sc:"dvs2",
      q:`An insurer processes every incoming claim the same way: classify the claim type, extract eight fields, check the fields against the policy record, and write a decision note. Regulators require that each run can be audited step by step, and a wrong field must be caught before the note is written. A developer proposes giving one autonomous agent all the tools and letting it decide the order. Which architecture BEST fits these requirements?`,
      ko:`보험사는 들어오는 모든 청구를 같은 방식으로 처리함. 청구 유형 분류, 필드 8개 추출, 보험 계약 기록과 필드 대조, 결정 메모 작성 순서임. 규제 기관은 실행마다 단계별 감사가 가능할 것을 요구하고, 잘못된 필드는 메모 작성 전에 걸러져야 함. 한 개발자가 자율 에이전트 하나에 모든 도구를 주고 순서를 맡기자고 제안함. 이 요구사항에 가장 적합한 구조는 무엇인가?`,
      opts:[
@@ -128,7 +128,7 @@ window.CCAO.p1 = { id:"p1", lessons:[
               {t:`도구가 네 개 이하이면 에이전트를 만들 수 없기 때문임`} ],
        explain:`경로가 정해진 일에 자율성을 주면 예측 가능성과 감사 가능성만 잃음. 요구사항이 구조를 정함.` }},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Overnight migration agent", ts:"1.1",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Overnight migration agent", ts:"1.1", sc:"dvs3",
      q:`A team wants an agent that upgrades a large codebase overnight. It reads files, runs commands and tests in an isolated environment, and may run for several hours without anyone watching. The team does not want to build or operate the sandbox, the agent loop, or session storage themselves. Their data policy allows session transcripts to be stored by the provider. Which execution environment BEST fits?`,
      ko:`팀은 큰 코드베이스를 밤사이 업그레이드하는 에이전트를 원함. 에이전트는 격리된 환경에서 파일을 읽고 명령과 테스트를 실행하며, 지켜보는 사람 없이 몇 시간 동안 돌 수 있음. 팀은 샌드박스, 에이전트 반복 실행, 세션 저장을 직접 만들거나 운영하고 싶지 않음. 데이터 정책상 제공자가 세션 기록을 보관해도 됨. 가장 적합한 실행 환경은 무엇인가?`,
      opts:[
@@ -226,7 +226,7 @@ window.CCAO.p1 = { id:"p1", lessons:[
       </table></div>
       <p class="cap">출처: <a href="https://code.claude.com/docs/ko/agent-sdk/hooks" target="_blank" rel="noopener">Agent SDK 훅 ↗</a></p>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Audit log that sometimes misses writes", ts:"1.2",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Audit log that sometimes misses writes", ts:"1.2", sc:"dvs4",
      q:`A compliance team requires that every file an Agent SDK agent writes is recorded in an audit log. The current agent's system prompt says, "After every file write, call the log_change tool with the path." Reviews show that about one write in twenty is missing from the log, usually late in long sessions. Which change MOST reliably meets the requirement?`,
      ko:`컴플라이언스 팀은 Agent SDK 에이전트가 쓰는 모든 파일이 감사 기록에 남을 것을 요구함. 현재 에이전트의 시스템 프롬프트에는 "파일을 쓸 때마다 경로와 함께 log_change 도구를 호출할 것"이라고 적혀 있음. 검토 결과 파일 쓰기 20건 중 1건 정도가 기록에서 빠지며, 주로 긴 세션의 후반부에서 발생함. 요구사항을 가장 확실하게 충족하는 변경은 무엇인가?`,
      opts:[
@@ -248,7 +248,7 @@ window.CCAO.p1 = { id:"p1", lessons:[
               {t:`감사 기록은 반드시 Python으로 작성해야 하기 때문임`} ],
        explain:`필수 동작을 모델의 선택에 맡기면 확률의 문제가 됨. 훅은 실행 시점에 결정적으로 동작함.` }},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Hook allow versus deny rule", ts:"1.2",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Hook allow versus deny rule", ts:"1.2", sc:"dvs4",
      q:`An agent runs in bypassPermissions mode inside a disposable container. The team added "Bash(git push *)" to disallowed_tools so that the agent can never push. A teammate also adds a PreToolUse hook that returns permissionDecision "allow" for every Bash command to speed things up. What happens when the agent tries to run git push origin main?`,
      ko:`에이전트가 일회용 컨테이너 안에서 bypassPermissions 모드로 실행됨. 팀은 에이전트가 절대 push하지 못하도록 disallowed_tools에 "Bash(git push *)"를 넣었음. 동료가 속도를 높이려고 모든 Bash 명령에 permissionDecision "allow"를 돌려주는 PreToolUse 훅도 추가함. 에이전트가 git push origin main을 실행하려 하면 어떻게 되는가?`,
      opts:[
@@ -325,7 +325,7 @@ for turn in range(MAX_TURNS):                       <span class="an">← 횟수 
       </ul>
       <p class="cap">출처: <a href="https://code.claude.com/docs/ko/agent-sdk/subagents" target="_blank" rel="noopener">Agent SDK 하위 에이전트 ↗</a>, <a href="https://code.claude.com/docs/ko/agent-sdk/sessions" target="_blank" rel="noopener">세션 ↗</a>, <a href="https://platform.claude.com/docs/ko/agents-and-tools/tool-use/memory-tool" target="_blank" rel="noopener">메모리 도구 ↗</a></p>`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Loop that never ends", ts:"1.3",
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 1: Loop that never ends", ts:"1.3", sc:"dvs4",
      q:`A custom agent loop keeps calling the model until the response text contains the word "DONE". In one trace, a search tool returns an empty list, and the agent calls the same search with the same arguments 140 times until the job is killed. The final answer never contained "DONE". Which change MOST directly corrects the design?`,
      ko:`직접 만든 에이전트 반복 구조는 응답 글에 "DONE"이라는 단어가 나올 때까지 모델을 계속 호출함. 한 트레이스에서 검색 도구가 빈 목록을 돌려주자 에이전트가 같은 인자로 같은 검색을 140번 호출했고 결국 작업이 강제 종료됨. 최종 답에는 "DONE"이 한 번도 나오지 않았음. 설계를 가장 직접적으로 바로잡는 변경은 무엇인가?`,
      opts:[
@@ -341,7 +341,7 @@ for turn in range(MAX_TURNS):                       <span class="an">← 횟수 
      principle:"원칙 ② 문서화된 API 의미",
      hint:`반복을 끝낼지 판단하는 신호가 무엇이어야 하는지 생각할 것.`},
 
-    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Main context flooded by research", ts:"1.3", multi:2,
+    {type:"quiz", kind:"PRACTICE · 실전 진단", h:"Practice 2: Main context flooded by research", ts:"1.3", sc:"dvs4", multi:2,
      q:`A research agent reads dozens of web pages per question. Traces show each page's full text staying in the main conversation, and answers late in the session ignore constraints that the user stated at the start. The agent must keep the user's constraints and produce a short cited summary. Which TWO changes BEST address the cause? (Select TWO.)`,
      ko:`리서치 에이전트가 질문마다 웹 페이지 수십 개를 읽음. 트레이스를 보면 페이지마다 전체 본문이 주 대화에 남아 있고, 세션 후반의 답변은 사용자가 처음에 밝힌 제약을 무시함. 에이전트는 사용자의 제약을 유지하면서 출처가 달린 짧은 요약을 만들어야 함. 원인을 가장 잘 해결하는 변경 두 가지는 무엇인가? (두 개 선택)`,
      opts:[
@@ -362,7 +362,7 @@ for turn in range(MAX_TURNS):                       <span class="an">← 횟수 
   /* ================= D1 미니테스트 ================= */
   { id:"d1test", type:"test", title:"D1 미니테스트 · 6문항", questions:[
 
-    { ts:"1.1", lvl:"기초",
+    { ts:"1.1", sc:"dvs1", lvl:"기초",
       q:`A support team wants Claude to answer billing questions. Every request follows the same path: look up the account, fetch the last three invoices, and draft a reply that a human approves. The team needs predictable latency and cost per request. What is the MOST appropriate design?`,
       ko:`지원팀은 Claude가 청구 관련 질문에 답하길 원함. 모든 요청이 같은 경로를 따름. 계정 조회, 최근 청구서 세 건 조회, 사람이 승인할 답장 초안 작성 순서임. 팀은 요청마다 예측 가능한 지연 시간과 비용이 필요함. 가장 적절한 설계는 무엇인가?`,
       opts:[
@@ -377,7 +377,7 @@ for turn in range(MAX_TURNS):                       <span class="an">← 횟수 
                 `<b>D:</b> 오래 걸리는 비동기 작업용 실행 환경임. 짧은 고정 절차에는 맞지 않음.`]},
       principle:"원칙 ① 결정적 통제" },
 
-    { ts:"1.1", lvl:"실전",
+    { ts:"1.1", sc:"dvs2", lvl:"실전",
       q:`A legal-tech company is building an agent that reviews contracts. A regulated customer requires that conversation data is not retained by the model provider after processing, and that every tool call is approved by the customer's own policy engine before it runs. Which execution environment BEST meets these constraints?`,
       ko:`리걸테크 회사가 계약서를 검토하는 에이전트를 만들고 있음. 규제 대상 고객은 처리 후 모델 제공자가 대화 데이터를 보관하지 않을 것, 그리고 모든 도구 호출이 실행 전에 고객사 자체 정책 엔진의 승인을 받을 것을 요구함. 이 제약을 가장 잘 충족하는 실행 환경은 무엇인가?`,
       opts:[
@@ -392,7 +392,7 @@ for turn in range(MAX_TURNS):                       <span class="an">← 횟수 
                 `<b>D:</b> 승인 절차를 없애는 모드라 요구사항과 정반대임.`]},
       principle:"원칙 ⑥ 최소 권한과 신뢰 경계" },
 
-    { ts:"1.2", lvl:"기초",
+    { ts:"1.2", sc:"dvs4", lvl:"기초",
       q:`An Agent SDK agent must never delete files outside the project's tmp/ folder, no matter what instructions appear in files it reads. Where should this rule be enforced?`,
       ko:`Agent SDK 에이전트는 읽은 파일에 어떤 지시가 있더라도 프로젝트의 tmp/ 폴더 밖의 파일을 절대 삭제해서는 안 됨. 이 규칙은 어디에서 강제해야 하는가?`,
       opts:[
@@ -407,7 +407,7 @@ for turn in range(MAX_TURNS):                       <span class="an">← 횟수 
                 `<b>D:</b> 이미 삭제된 뒤에 확인하는 것이라 예방이 되지 않음.`]},
       principle:"원칙 ① 결정적 통제" },
 
-    { ts:"1.2", lvl:"실전", multi:2,
+    { ts:"1.2", sc:"dvs4", lvl:"실전", multi:2,
       q:`A team's Agent SDK agent sometimes spends far more than expected on hard tickets, and once looped for hours. Finance wants a hard stop on spend per run, and the team wants to know in code whether a run finished or hit a limit. Which TWO changes BEST meet these needs? (Select TWO.)`,
       ko:`한 팀의 Agent SDK 에이전트가 어려운 티켓에서 예상보다 훨씬 많은 비용을 쓸 때가 있고, 한 번은 몇 시간 동안 반복됨. 재무팀은 실행당 비용에 확실한 상한을 원하고, 팀은 실행이 끝났는지 한도에 걸렸는지 코드에서 알고 싶어 함. 이 요구를 가장 잘 충족하는 변경 두 가지는 무엇인가? (두 개 선택)`,
       opts:[
@@ -423,7 +423,7 @@ for turn in range(MAX_TURNS):                       <span class="an">← 횟수 
                 `<b>E:</b> 상한이 생기지 않고 어려운 티켓의 품질만 떨어짐.`]},
       principle:"원칙 ② 문서화된 API 의미" },
 
-    { ts:"1.3", lvl:"기초",
+    { ts:"1.3", sc:"dvs4", lvl:"기초",
       q:`In a trace, the model requests two tools in one response. The harness runs both, then sends back only the first tool_result and drops the second. On the next turn, the model calls the second tool again. Which defect does this trace show?`,
       ko:`한 트레이스에서 모델이 한 응답에서 도구 두 개를 요청함. 실행 구조는 두 도구를 모두 실행했지만 첫 번째 tool_result만 돌려보내고 두 번째는 빠뜨림. 다음 차례에서 모델이 두 번째 도구를 다시 호출함. 이 트레이스가 보여 주는 결함은 무엇인가?`,
       opts:[
@@ -438,7 +438,7 @@ for turn in range(MAX_TURNS):                       <span class="an">← 횟수 
                 `<b>D:</b> 도구 결과는 내가 보내는 입력임. 출력 한도와 관계없음.`]},
       principle:"원칙 ② 문서화된 API 의미" },
 
-    { ts:"1.3", lvl:"실전",
+    { ts:"1.3", sc:"dvs3", lvl:"실전",
       q:`A coding assistant built on the Agent SDK helps the same developer across many days. Each new session starts by re-reading the whole repository, and it keeps proposing a library the developer rejected last week. The developer wants decisions to carry over without loading every past transcript. What is the MOST appropriate fix?`,
       ko:`Agent SDK로 만든 코딩 도우미가 같은 개발자를 여러 날에 걸쳐 도움. 새 세션마다 저장소 전체를 다시 읽고, 개발자가 지난주에 거절한 라이브러리를 계속 제안함. 개발자는 지난 기록을 모두 불러오지 않고도 결정 사항이 이어지길 원함. 가장 적절한 해결책은 무엇인가?`,
       opts:[
